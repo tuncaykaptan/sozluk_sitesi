@@ -2,9 +2,9 @@
 
 ## Sistem Mimarisi
 
-Hedef mimari yalın PHP 8.2, Apache, PDO ve MySQL 8.4 kullanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. **Mevcut uygulama** sağlık, katalog ve kavram ayrıntısının yanı sıra üye kayıt/giriş/çıkışını sunar. Oturumlar güvenli cookie ayarlarıyla tutulur, kimlik doğrulamada oturum kimliği yenilenir ve tüm POST formları CSRF token'ı kullanır. Favori/quiz akışları ve tam yönetim arayüzü henüz uygulanmadı. Başlangıç arayüzü Türkçedir; içerik Türkçe ve İngilizce çevirilerle tutulur.
+Hedef mimari yalın PHP 8.2, Apache, PDO ve MySQL 8.4 kullanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. **Mevcut uygulama** sağlık, katalog, kavram ayrıntısı, üye kayıt/giriş/çıkış ve kullanıcıya özel favorileri sunar. Oturumlar güvenli cookie ayarlarıyla tutulur, kimlik doğrulamada oturum kimliği yenilenir ve tüm POST formları CSRF token'ı kullanır. Quiz akışları ve tam yönetim arayüzü henüz uygulanmadı. Başlangıç arayüzü Türkçedir; içerik Türkçe ve İngilizce çevirilerle tutulur.
 
-Mevcut HTTP yüzeyi: `GET /health`, `GET /`, `GET /concepts`, `GET /concepts/{slug}`, `GET/POST /auth/register`, `GET/POST /auth/login`, `POST /auth/logout` ve rol kontrollü `GET /admin`. `/admin` şu an yalnızca erişim kapısı ve aşama durumu mesajıdır; CRUD yönetim ekranları sonraki aşamadadır.
+Mevcut HTTP yüzeyi: `GET /health`, `GET /`, `GET /concepts`, `GET /concepts/{slug}`, `GET/POST /auth/register`, `GET/POST /auth/login`, `POST /auth/logout`, `GET /me/favorites`, `POST /favorites/{conceptId}` ve rol kontrollü `GET /admin`. `/admin` şu an yalnızca erişim kapısı ve aşama durumu mesajıdır; CRUD yönetim ekranları sonraki aşamadadır.
 
 ```mermaid
 flowchart LR
@@ -97,11 +97,12 @@ PHP giriş noktası framework kullanmaz. Aşağıdaki mevcut yollar uygulamada �
 - `GET /auth/register`, `POST /auth/register` — Türkçe kayıt formu ve normal üye kaydı; rol alanı istemciden alınmaz.
 - `GET /auth/login`, `POST /auth/login` — Türkçe giriş formu ve parola doğrulama. Başarısız, bulunmayan veya devre dışı hesaplar aynı genel hata mesajını alır.
 - `POST /auth/logout` — CSRF korumalı çıkış; oturum temizlenir ve eski oturum kimliği geçersizleştirilir.
+- `GET /me/favorites` — Yalnızca oturumdaki kullanıcıya ait favorileri Türkçe terim önceliğiyle gösterir.
+- `POST /favorites/{conceptId}` — CSRF korumalı formdan `_action=add` veya `_action=remove` alır; kullanıcı kimliği yalnızca oturumdan alınır ve veritabanı prosedürleri çağrılır.
 - `GET /admin` — Giriş yapmamış kişiyi girişe yönlendirir; üye için `403`, yönetici için aşama durumu sayfası döndürür.
 
 Henüz uygulanmamış hedef yollar:
 
-- `POST /favorites/{conceptId}`, `DELETE /favorites/{conceptId}`, `GET /me/favorites` — Üyeye ait favoriler.
 - `GET /quizzes?topic=&difficulty=&language=`, `POST /quizzes/{quizId}/attempts` — Quiz kataloğu ve deneme başlatma.
 - `POST /attempts/{attemptId}/answers`, `POST /attempts/{attemptId}/submit`, `GET /me/quiz-attempts` — Yanıt, tamamlama ve sonuç geçmişi.
 - `/admin/*` — Kavram, çeviri, örnek, dil, konu, quiz, üye ve istatistik CRUD işlemleri henüz planlanmıştır.
@@ -123,7 +124,7 @@ Tanımlı view'lar: `vw_active_concept_catalog`, `vw_concept_topics`, `vw_favori
 
 Tanımlı kullanıcı fonksiyonları: `fn_mask_email` (e-posta adresini maskeler) ve `fn_quiz_score_percent` (doğru/toplam yanıtı yüzdeye çevirir). Sıfır sorulu denemede fonksiyon sıfıra bölme yapmaz.
 
-`password_hash` / `password_verify` parola işlemleri PHP'de çalışır. Kayıt prosedürü role değerini sabit olarak normal üyeye ayarlar; uygulama DB rolünün `users` üzerinde INSERT/UPDATE veya hassas kolonlarda SELECT izni yoktur. Girişin hash/status/role verisi yalnızca auth prosedürüyle alınır. Oturum kimliği giriş ve çıkışta yenilenir; cookie `HttpOnly`, `SameSite=Lax` ve HTTPS/production ortamında `Secure` olur. Kayıt/giriş/çıkış POST istekleri CSRF token'ı doğrular. `GET /admin` sunucuda oturum rolünü kontrol eder. İlk yönetici hesabı yalnızca `admin-bootstrap` Compose profili içindeki, `APP_ENV=local` ile sınırlı CLI komutuyla yükseltilir; root DB parolası web servisine verilmez. `sozluk_report_reader` yalnızca `vw_users_masked` ve `vw_admin_dashboard_stats` view'larına SELECT alır.
+`password_hash` / `password_verify` parola işlemleri PHP'de çalışır. Kayıt prosedürü role değerini sabit olarak normal üyeye ayarlar; uygulama DB rolünün `users` üzerinde INSERT/UPDATE veya hassas kolonlarda SELECT izni yoktur. Girişin hash/status/role verisi yalnızca auth prosedürüyle alınır. Favori okuması `vw_favorite_concepts` sorgusunda oturumdaki kullanıcı kimliğiyle sınırlandırılır; yazmalar `sp_add_favorite` ve `sp_remove_favorite` üzerinden yapılır. Oturum kimliği giriş ve çıkışta yenilenir; cookie `HttpOnly`, `SameSite=Lax` ve HTTPS/production ortamında `Secure` olur. Kayıt/giriş/çıkış/favori POST istekleri CSRF token'ı doğrular. `GET /admin` sunucuda oturum rolünü kontrol eder. İlk yönetici hesabı yalnızca `admin-bootstrap` Compose profili içindeki, `APP_ENV=local` ile sınırlı CLI komutuyla yükseltilir; root DB parolası web servisine verilmez. `sozluk_report_reader` yalnızca `vw_users_masked` ve `vw_admin_dashboard_stats` view'larına SELECT alır.
 
 Performans için:
 
@@ -155,4 +156,4 @@ Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlan
 - **Karar:** Arayüz dili Türkçe; katalog araması tüm etkin dillerde; ilk içerik dilleri Türkçe ve İngilizce.
 - **Karar:** Türkçe karşılığı bulunmayan kavram varsayılan Türkçe katalogda gösterilmez; ayrıntı sayfası tüm mevcut çevirileri gösterir.
 - **Açık konu:** Quiz puanlama/açıklama sunumu ve parola sıfırlama akışı.
-- **Uygulama durumu:** ERD ve SQL nesneleri tanımlıdır. Katalog, kavram ayrıntısı, hesap akışları ve yönetici rol kapısı çalışır; favori/quiz ve tam yönetim HTTP akışları sonraki geliştirme aşamalarıdır.
+- **Uygulama durumu:** ERD ve SQL nesneleri tanımlıdır. Katalog, kavram ayrıntısı, hesap ve kişisel favori akışları ile yönetici rol kapısı çalışır; quiz ve tam yönetim HTTP akışları sonraki geliştirme aşamalarıdır.

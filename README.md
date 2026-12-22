@@ -1,6 +1,6 @@
 # Yazılım Terimleri Sözlüğü
 
-Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı ve üye kayıt/giriş/çıkış akışlarını içeriyor. Favoriler, quiz ve tam yönetim ekranları ürün hedefinde ve sonraki aşamalarda.
+Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üye kayıt/giriş/çıkış ve kişisel favori akışlarını içeriyor. Quiz ve tam yönetim ekranları sonraki aşamalarda.
 
 ## Teknolojiler
 
@@ -14,12 +14,13 @@ Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavraml
 - `/` ve `/concepts` yayımlanmış kavramları arama, konu, zorluk ve içerik dili filtreleriyle listeler.
 - Arama Türkçe ve İngilizce dahil etkin çevirilerde çalışır. Varsayılan Türkçe katalogta Türkçe karşılığı bulunmayan kavramlar gösterilmez.
 - `/concepts/{slug}` kavramın çevirilerini, konularını ve dil başına kullanım örneklerini gösterir.
+- Giriş yapan kullanıcı katalog veya kavram ayrıntısından favori ekler/çıkarır; `/me/favorites` kişisel listesini gösterir.
 
-`/health`, `/`, `/concepts`, `/concepts/{slug}`, `/auth/register`, `/auth/login`, `/auth/logout` ve rol kontrollü `/admin` mevcut route'lardır. `/admin` erişim kapısı hazırdır; içerik yönetim ekranları sonraki aşamadadır. Favoriler ve quiz route'ları henüz yoktur.
+`/health`, `/`, `/concepts`, `/concepts/{slug}`, `/auth/register`, `/auth/login`, `/auth/logout`, `/me/favorites`, `POST /favorites/{conceptId}` ve rol kontrollü `/admin` mevcut route'lardır. `/admin` erişim kapısı hazırdır; içerik yönetim ekranları ve quiz route'ları sonraki aşamadadır.
 
 ## Üyelik ve ilk yönetici
 
-`/auth/register` üzerinden kayıt olan hesaplar her zaman normal üyedir; formdan rol seçilemez. Başarılı kayıttan sonra kullanıcı otomatik giriş yapar. Giriş ve çıkış formları CSRF korumalıdır.
+`/auth/register` üzerinden kayıt olan hesaplar her zaman normal üyedir; formdan rol seçilemez. Başarılı kayıttan sonra kullanıcı otomatik giriş yapar. Giriş, çıkış ve favori formları CSRF korumalıdır. Giriş yapan kullanıcı katalog ve kavram ayrıntısından favori ekleyip çıkarabilir; listesi `/me/favorites` adresindedir.
 
 Yerel ortamda ilk yöneticiyi oluşturmak için:
 
@@ -60,6 +61,7 @@ MySQL entegrasyon kontrolleri için Compose servisleri çalışırken:
 ```bash
 docker compose exec -T web php /var/www/project/tests/wait_for_database.php
 docker compose exec -T web php /var/www/project/tests/auth_integration_test.php
+docker compose exec -T web php /var/www/project/tests/favorites_integration_test.php
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
 docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh

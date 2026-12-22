@@ -16,7 +16,7 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 - Bir yönetici olarak, kavramları, çevirileri, dilleri, örnekleri, konuları, quizleri, üyeleri ve genel istatistikleri yönetmek istiyorum; böylece içeriği ve siteyi güncel tutarım.
 
 ## MVP Kapsamı
-- **Mevcut uygulama durumu:** Bu bölüm ürün hedefini tanımlar. Yayımlanmış kavram kataloğu ve ayrıntı ekranlarına ek olarak üye kayıt/giriş/çıkış akışları tamamlandı. Kayıtlar normal üye olur; ilk yönetici yerel, tek kullanımlık kurulum komutuyla belirlenir. Yönetim alanında yalnızca rol kapısı vardır; tam yönetim ekranı, favoriler ve quiz akışları sonraki aşamalardadır.
+- **Mevcut uygulama durumu:** Bu bölüm ürün hedefini tanımlar. Yayımlanmış kavram kataloğu ve ayrıntı, üye kayıt/giriş/çıkış ve kullanıcıya özel favori akışları tamamlandı. Kayıtlar normal üye olur; ilk yönetici yerel, tek kullanımlık kurulum komutuyla belirlenir. Yönetim alanında yalnızca rol kapısı vardır; tam yönetim ekranı ve quiz akışları sonraki aşamalardadır.
 - Ziyaretçilerin kavramları arayabilmesi; konu ve zorluk seviyesine göre listeleyebilmesi.
 - Bir kavramın birden fazla konuyla ilişkilendirilebilmesi.
 - Kavram ayrıntısında açıklama, farklı dillerde karşılıklar ve kullanım örneklerinin gösterilmesi.
