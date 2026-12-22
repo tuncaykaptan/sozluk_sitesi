@@ -1,0 +1,25 @@
+{
+  "project_name": "Yazılım Terimleri Sözlüğü ve Öğrenme Platformu",
+  "live_url": "",
+  "health_endpoint": "",
+  "repo_url": "https://github.com/tuncaykaptan/sozluk_sitesi",
+  "ci_run_url": "",
+  "demo_video_url": "",
+  "demo_timestamps": {
+    "live_product_walkthrough": "",
+    "core_logic_and_error_case": "",
+    "ci_cd_and_ai_workflow": ""
+  },
+  "tech_stack": [
+    "PHP 8.2",
+    "MySQL 8.4",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Apache",
+    "Docker Compose",
+    "GitHub Actions"
+  ],
+  "ai_tools_used": ["Codex"],
+  "team_members": []
+}

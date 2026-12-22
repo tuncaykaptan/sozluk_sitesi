@@ -1,0 +1,10 @@
+.env
+YZ_Destekli_Yazilim_Gelistirme_Proje_Odevi.ipynb
+__pycache__/
+node_modules/
+.venv/
+venv/
+vendor/
+dist/
+build/
+*.log

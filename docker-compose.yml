@@ -1,0 +1,41 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_SOURCE_DIR: /var/www/project/src
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${MYSQL_DATABASE:-sozluk}
+      DB_USER: ${MYSQL_USER:-sozluk_app}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD değerini .env dosyasında ayarlayın}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./src:/var/www/project/src
+      - ./src/public:/var/www/html
+      - ./tests:/var/www/project/tests:ro
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sozluk}
+      MYSQL_USER: ${MYSQL_USER:-sozluk_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD değerini .env dosyasında ayarlayın}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD değerini .env dosyasında ayarlayın}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./src/database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_data:

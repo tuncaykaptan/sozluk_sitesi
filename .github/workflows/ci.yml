@@ -1,0 +1,32 @@
+name: PHP CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start PHP and MySQL services
+        run: |
+          cp .env.example .env
+          docker compose up --build -d
+
+      - name: Check PHP syntax
+        run: docker compose exec -T web sh -lc 'find /var/www/project/src /var/www/project/tests -type f -name "*.php" -print0 | xargs -0 -n1 php -l'
+
+      - name: Run tests
+        run: |
+          docker compose exec -T web php /var/www/project/tests/health_test.php
+          docker compose exec -T web php /var/www/project/tests/database_integration_test.php
+          curl --fail --silent --show-error http://localhost:8080/health
+
+      - name: Stop services
+        if: always()
+        run: docker compose down --volumes
