@@ -31,6 +31,7 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
       - ./src/database/init:/docker-entrypoint-initdb.d:ro
+      - ./tests:/var/www/project/tests:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
       interval: 5s

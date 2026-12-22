@@ -2,7 +2,9 @@
 
 ## Sistem Mimarisi
 
-İlk sürüm yalın PHP 8.2, Apache, PDO ve MySQL 8.4 ile hazırlanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. PHP sayfaları/işleyicileri oturum, rol kontrolü ve doğrulamayı yapar; veritabanına parametreli PDO sorguları ile erişir. Başlangıç arayüzü Türkçe varsayılmıştır; sözlük ve quiz içeriği dil tablolarıyla çok dilli tutulur.
+Hedef mimari yalın PHP 8.2, Apache, PDO ve MySQL 8.4 kullanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. **Mevcut uygulama** sağlık, katalog ve kavram ayrıntısı route'larını sunar; bunlar parametreli PDO sorgularıyla MySQL'e bağlanır. Hesap/oturum, PHP rol kontrolleri, favori, quiz ve yönetim akışları henüz uygulanmadı. Başlangıç arayüzü Türkçedir; içerik Türkçe ve İngilizce çevirilerle tutulur.
+
+Mevcut HTTP yüzeyi: `GET /health`, `GET /`, `GET /concepts`, `GET /concepts/{slug}`. Diğer hedef route'lar aşağıdaki HTTP yolları bölümünde **planlanan** olarak işaretlenmiştir.
 
 ```mermaid
 flowchart LR
@@ -19,15 +21,15 @@ Kaynaklar `src/` altında, testler `tests/` altında tutulur. `src/public/` web 
 | Ölçüt | Tasarım karşılığı |
 | --- | --- |
 | RDBMS seçimi | MySQL 8.4; yerel geliştirmede resmi `mysql:8.4` imajı |
-| En az 6 varlık | Aşağıdaki model 19 varlık/tablo içerir |
+| En az 6 varlık | MySQL şemasında 19 temel tablo bulunur |
 | Normalizasyon | Çeviriler, konular, quiz seçenekleri ve kullanıcı yanıtları ayrı tablolarda; çoktan çoğa ilişkiler ara tablolarla |
 | Anahtar ve bütünlük | PK, FK, UNIQUE, CHECK, NOT NULL; InnoDB ve uygun silme kuralları |
-| En az 5 kısıt / 3 tür | Şema bölümünde 5'ten fazla UNIQUE/FK/CHECK/NOT NULL kısıtı tanımlanacak |
+| En az 5 kısıt / 3 tür | Mevcut şemada PRIMARY KEY, UNIQUE, FOREIGN KEY ve CHECK kısıtları tanımlıdır |
 | Sorgu performansı | Arama ve filtre indeksleri, FK indeksleri, sayfalama, EXPLAIN incelemesi |
 | Stored procedure | 4: favori ekleme/silme, yanıt kaydetme, quiz sonucunu tamamlama |
 | View | 8: katalog, konu eşleşmeleri, favoriler, quiz kataloğu/şıkları, quiz geçmişi, maskeli üyeler, yönetim istatistikleri |
 | Kullanıcı tanımlı fonksiyon | En az 2: e-posta maskeleme ve quiz yüzdesi hesaplama |
-| Yetkilendirme/maskeleme | PHP'de üye/yönetici rol kontrolü; MySQL'de en az yetkili bağlantı rolleri ve maskeli view |
+| Yetkilendirme/maskeleme | MySQL'de tablo/view/rutin seviyesinde roller ve maskeli view tanımlıdır; PHP üye/yönetici kontrolleri hesap ve yönetim akışlarıyla birlikte uygulanacaktır |
 | Ön yüz | Sade, responsive HTML/CSS ve vanilla JavaScript; erişilebilir form ve durum mesajları |
 
 ## Veritabanı Şeması (ERD)
@@ -85,35 +87,38 @@ Anahtarlar ve bütünlük kuralları:
 
 Normalizasyon yaklaşımı: dil başına kolon açılmaz; terim, açıklama, örnek, konu, soru ve şık çevirileri dil ilişkili ayrı tablolardadır. Bir kavramın birden fazla konusu ara tabloyla tutulur. Quiz soruları, şıkları, denemeler ve verilen cevaplar ayrı varlıklardır. Böylece tekrar eden gruplar ve çeviri güncellemelerindeki anomali azaltılır.
 
-## API Özeti
+## HTTP Yolları
 
-PHP giriş noktası bu işlevleri sağlar; uygulama framework'ü kullanılmaz.
+PHP giriş noktası framework kullanmaz. Aşağıdaki mevcut yollar uygulamada çalışır:
 
 - `GET /health` — Uygulamanın ayakta olduğunu döndürür; parola veya bağlantı sırrı göstermez.
 - `GET /`, `GET /concepts?q=&topic=&difficulty=&language=&page=` — Sunucu tarafında oluşturulan katalog ekranı. Arama tüm etkin dil çevirilerini tarar; kartlar seçilen dilde gösterilir ve varsayılan dil Türkçedir. Bir konuya bağlı kavram sonuçta tek kez görünür.
 - `GET /concepts/{slug}` — Yayımlanmış kavramın etkin dillerdeki terim ve açıklamalarını, konu adlarını, kullanım örneklerini ve kullanım notlarını gösterir. Bulunmayan veya yayımlanmamış slug `404` döndürür.
+
+Henüz uygulanmamış hedef yollar:
+
 - `POST /auth/register`, `POST /auth/login`, `POST /auth/logout` — Hesap işlemleri.
 - `POST /favorites/{conceptId}`, `DELETE /favorites/{conceptId}`, `GET /me/favorites` — Üyeye ait favoriler.
 - `GET /quizzes?topic=&difficulty=&language=`, `POST /quizzes/{quizId}/attempts` — Quiz kataloğu ve deneme başlatma.
 - `POST /attempts/{attemptId}/answers`, `POST /attempts/{attemptId}/submit`, `GET /me/quiz-attempts` — Yanıt, tamamlama ve sonuç geçmişi.
 - `/admin/*` — Yalnızca yönetici rolüyle kavram, çeviri, örnek, dil, konu, quiz, üye ve istatistik yönetimi.
 
-Tüm yazma isteklerinde sunucu tarafı doğrulama, oturum kontrolü, CSRF koruması, parametreli PDO sorgusu ve HTML çıktısında kaçış uygulanır.
+Mevcut katalog sorguları parametreli PDO ifadeleri kullanır ve HTML çıktısı kaçışlanır. Henüz yazma endpoint'i yoktur; oturum, CSRF ve rol kontrolü gerektiren korumalar hesap/yönetim akışlarıyla uygulanacaktır.
 
 ## Veritabanı Nesneleri, Yetki ve Performans
 
-Planlanan stored procedure'ler:
+Tanımlı stored procedure'ler:
 
 1. `sp_add_favorite`: favoriyi ekler; UNIQUE kısıtı sayesinde aynı favoriyi ikinci kez oluşturmaz.
 2. `sp_remove_favorite`: üyeye ait favoriyi kaldırır.
 3. `sp_save_attempt_answer`: deneme sahipliğini ve seçimin soruya ait olduğunu doğrular, doğru cevap bilgisini sunucu tarafında snapshot olarak kaydeder.
 4. `sp_finalize_quiz_attempt`: deneme sahibini ve durumunu doğrular, yanıtları değerlendirip sonucu tamamlar.
 
-Planlanan view'lar: `vw_active_concept_catalog`, `vw_concept_topics`, `vw_favorite_concepts`, `vw_quiz_catalog`, `vw_quiz_choices`, `vw_quiz_attempt_history`, `vw_users_masked`, `vw_admin_dashboard_stats`.
+Tanımlı view'lar: `vw_active_concept_catalog`, `vw_concept_topics`, `vw_favorite_concepts`, `vw_quiz_catalog`, `vw_quiz_choices`, `vw_quiz_attempt_history`, `vw_users_masked`, `vw_admin_dashboard_stats`.
 
-Planlanan kullanıcı tanımlı fonksiyonlar: `fn_mask_email` (e-posta adresini maskeler) ve `fn_quiz_score_percent` (doğru/toplam yanıtı yüzdeye çevirir). Sıfır sorulu denemede fonksiyon sıfıra bölme yapmaz.
+Tanımlı kullanıcı fonksiyonları: `fn_mask_email` (e-posta adresini maskeler) ve `fn_quiz_score_percent` (doğru/toplam yanıtı yüzdeye çevirir). Sıfır sorulu denemede fonksiyon sıfıra bölme yapmaz.
 
-Uygulama parola özetlerini `password_hash` ile saklar ve `password_verify` ile doğrular; açık parola saklamaz. Normal üye/yönetici ayrımı her korumalı PHP işleyicisinde sunucu tarafında denetlenir. Oturum açmış üyenin kayıtları her sorguda oturumdaki kullanıcı kimliğiyle sınırlandırılır. Quiz şıklarında doğru cevap alanı tarayıcıya gönderilmez. Maskeli view parola özeti ve tam e-postayı web görünümüne taşımaz. Veritabanına root ile bağlanılmaz; uygulama bağlantısı yalnızca gerekli tablo/view/rutin izinlerini alır. Yerel SQL örneğinde salt-okunur rapor rolü ve uygulama rolü ayrıca tanımlanır.
+Mevcut uygulama yalnızca herkese açık okuma ekranlarını içerdiği için henüz oturum açmış üye/yönetici PHP kontrolü bulunmaz. `sozluk_app` hesabı root değildir; `sozluk_application` rolü açık tablo, view, procedure ve function izinleri alır. `sozluk_report_reader` yalnızca `vw_users_masked` ve `vw_admin_dashboard_stats` view'larına SELECT alır. `vw_users_masked` yalnızca maskeli adres ve genel hesap alanlarını sunar; uygulama rolü kullanıcı tablosundan yalnızca `user_id` kolonunu okuyabilir. Quiz şıklarında doğru cevap alanı `vw_quiz_choices` üzerinden gösterilmez. Üyeye özel erişim ve PHP rol kontrolleri ilgili ekranlarla birlikte eklenecektir.
 
 Performans için:
 
@@ -140,9 +145,9 @@ Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlan
 - **Karar:** Compose PHP/Apache ve MySQL servislerini başlatır; MySQL verisi Docker volume içinde tutulur. `.env` yerel sırları içerir ve repoya eklenmez.
 - **Gerekçe:** Proje tek komutla tekrarlanabilir; XAMPP MariaDB sürümüyle MySQL 8.4 arasında davranış farkı riski azaltılır. Uygulama kodu Docker'a özel API kullanmaz.
 
-## Açık Kararlar
+## Kararlar ve açık konular
 
-- İlk sürümde kullanılacak diller ve Türkçe dışındaki arayüz metinlerinin de çevrilip çevrilmeyeceği.
-- Quiz puanlaması, soru/quiz konu ilişkisi ve cevap açıklamalarının kullanıcıya gösterilme biçimi.
-- Yönetici hesabının başlangıçta güvenli biçimde oluşturulma akışı.
-- Veritabanı nesnelerinin ve erişim izinlerinin son SQL tanımları; uygulama/test akışları netleştikçe kesinleştirilecek.
+- **Karar:** Arayüz dili Türkçe; katalog araması tüm etkin dillerde; ilk içerik dilleri Türkçe ve İngilizce.
+- **Karar:** Türkçe karşılığı bulunmayan kavram varsayılan Türkçe katalogda gösterilmez; ayrıntı sayfası tüm mevcut çevirileri gösterir.
+- **Açık konu:** Quiz puanlama/açıklama sunumu ve ilk yönetici hesabı oluşturma akışı.
+- **Uygulama durumu:** ERD ve SQL nesneleri tanımlıdır. Katalog ve kavram ayrıntısı çalışır; hesap, favori, quiz ve yönetim HTTP akışları sonraki geliştirme aşamalarıdır.

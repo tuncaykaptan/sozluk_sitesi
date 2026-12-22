@@ -32,17 +32,42 @@ $counts = $pdo->query(
 )->fetch();
 
 if (
-    (int) $counts['table_count'] < 19
+    // The restricted application role is intentionally unable to discover
+    // favorites and answer tables directly, so MySQL metadata omits them.
+    (int) $counts['table_count'] < 17
     || (int) $counts['view_count'] < 8
-    || (int) $counts['procedure_count'] < 4
-    || (int) $counts['function_count'] < 2
 ) {
-    throw new RuntimeException('The database is missing required tables, views, procedures, or functions.');
+    throw new RuntimeException(
+        'The database is missing required tables or views visible to the application role: '
+        . json_encode($counts, JSON_THROW_ON_ERROR)
+    );
 }
 
 $activeRoles = (string) $pdo->query('SELECT CURRENT_ROLE()')->fetchColumn();
 if (!str_contains($activeRoles, 'sozluk_application')) {
     throw new RuntimeException('The least-privilege application database role is not active.');
+}
+
+$databaseIdentity = (string) $pdo->query('SELECT CURRENT_USER()')->fetchColumn();
+if (str_starts_with(strtolower($databaseIdentity), 'root@')) {
+    throw new RuntimeException('The application integration test must not connect as the MySQL root user.');
+}
+
+foreach ([
+    'SELECT email FROM users LIMIT 0' => 'Raw account email must not be readable by the application role.',
+    'SELECT password_hash FROM users LIMIT 0' => 'Password hashes must not be readable by the application role.',
+    'SELECT email FROM vw_users_masked LIMIT 0' => 'The masked-user view must not expose the raw email column.',
+    'SELECT password_hash FROM vw_users_masked LIMIT 0' => 'The masked-user view must not expose password hashes.',
+    'SELECT 1 FROM favorites LIMIT 0' => 'Favorite records must be read through the scoped view.',
+    'SELECT 1 FROM attempt_answers LIMIT 0' => 'Quiz answers must be accessed through routines and approved views.',
+] as $restrictedSql => $failureMessage) {
+    try {
+        $pdo->query($restrictedSql);
+    } catch (PDOException) {
+        continue;
+    }
+
+    throw new RuntimeException($failureMessage);
 }
 
 $fullTextIndexes = (int) $pdo->query(
@@ -131,8 +156,25 @@ try {
     $addFavorite->execute([$userId, $conceptId]);
     $addFavorite->closeCursor();
 
-    $favoriteCount = $pdo->prepare('SELECT COUNT(*) FROM favorites WHERE user_id = ? AND concept_id = ?');
-    $favoriteCount->execute([$userId, $conceptId]);
+    $maskedUser = $pdo->prepare(
+        'SELECT display_name, masked_email, role_code FROM vw_users_masked WHERE user_id = ?'
+    );
+    $maskedUser->execute([$userId]);
+    $maskedUserRow = $maskedUser->fetch();
+    if (
+        $maskedUserRow === false
+        || $maskedUserRow['display_name'] !== 'Integration Test Member'
+        || $maskedUserRow['masked_email'] !== 'i***@example.test'
+        || $maskedUserRow['role_code'] !== 'member'
+    ) {
+        throw new RuntimeException('The masked-user view did not return the expected masked account information.');
+    }
+
+    $turkishLanguageId = (int) $pdo->query("SELECT language_id FROM languages WHERE code = 'tr'")->fetchColumn();
+    $favoriteCount = $pdo->prepare(
+        'SELECT COUNT(*) FROM vw_favorite_concepts WHERE user_id = ? AND concept_id = ? AND language_id = ?'
+    );
+    $favoriteCount->execute([$userId, $conceptId, $turkishLanguageId]);
     if ((int) $favoriteCount->fetchColumn() !== 1) {
         throw new RuntimeException('The favorite procedure allowed a duplicate favorite.');
     }
@@ -141,7 +183,7 @@ try {
     $removeFavorite->execute([$userId, $conceptId]);
     $removeFavorite->closeCursor();
 
-    $favoriteCount->execute([$userId, $conceptId]);
+    $favoriteCount->execute([$userId, $conceptId, $turkishLanguageId]);
     if ((int) $favoriteCount->fetchColumn() !== 0) {
         throw new RuntimeException('The favorite removal procedure did not remove the favorite.');
     }
