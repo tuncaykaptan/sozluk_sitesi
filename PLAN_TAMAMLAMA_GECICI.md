@@ -19,7 +19,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Kaynaklar `src/`, testler `tests/` altında; `AGENTS.md`, `.env.example`, Dockerfile/Compose ve dört zorunlu doküman mevcut.
 - [x] `.env` Git'e ekli değil ve `.gitignore` tarafından yok sayılıyor.
 - [x] MySQL 8.4 çalışma zamanında 19 tablo, 8 view, 4 stored procedure ve 2 kullanıcı tanımlı fonksiyon doğrulandı.
-- [x] MySQL'de 18 CHECK, 29 FOREIGN KEY, 19 PRIMARY KEY ve 12 UNIQUE kısıtı var.
+- [x] MySQL'de aşama 6 öncesi 18 CHECK, 29 FOREIGN KEY, 19 PRIMARY KEY ve 12 UNIQUE kısıtı vardı; örnek arşiv durumu için bir CHECK daha eklendi.
 - [x] Katalog ve kavram ayrıntısı gerçek MySQL verisine bağlı; `/health`, katalog ve kavram ayrıntısı yerelde çalışıyor.
 - [x] Güncel lint, sağlık, veritabanı ve katalog testleri ile GitHub Actions CI geçti.
 - [x] Türkçe seed kodlaması düzeltildi; Türkçe regresyon kontrolleri geçti.
@@ -93,15 +93,17 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ### 6. Yönetim paneli
 
-- [ ] Yöneticiye özel panel ana sayfası ve erişim kontrolü ekle.
-- [ ] Kavram, çeviri, dil, kullanım örneği ve konu için listeleme/oluşturma/düzenleme/arşivleme akışlarını ekle.
-- [ ] Kavramın birden fazla konuya bağlanmasını ve her çeviri dilinin ayrı kaydını destekle.
-- [ ] Quiz, soru ve şık oluşturma/düzenleme akışında aktif soru başına tek doğru cevap kuralını işlem bütünlüğü içinde doğrula.
-- [ ] Üye durumunu yönet ve kişisel verileri yalnızca gereken maskeli görünümden göster.
-- [ ] Mevcut dashboard stats view'ını yönetici ekranında kullan.
-- [ ] Yönetici olmayan erişim, doğrulama, duplicate ve silme/arşivleme davranışlarını test et.
+- [x] Yöneticiye özel panel ana sayfası ve erişim kontrolü ekle.
+- [x] Kavram, çeviri, dil, kullanım örneği ve konu için listeleme/oluşturma/düzenleme/arşivleme akışlarını ekle.
+- [x] Kavramın birden fazla konuya bağlanmasını ve her çeviri dilinin ayrı kaydını destekle.
+- [x] Quiz, soru ve şık oluşturma/düzenleme akışında aktif soru başına tek doğru cevap kuralını işlem bütünlüğü içinde doğrula.
+- [x] Üye durumunu yönet ve kişisel verileri yalnızca gereken maskeli görünümden göster.
+- [x] Mevcut dashboard stats view'ını yönetici ekranında kullan.
+- [x] Yönetici olmayan erişim, doğrulama, duplicate ve arşivleme davranışlarını test et.
 
-**Kabul:** İstenen içerik türleri yönetici tarafından yönetilebilir; yönetici alanı üyelere kapalı; quiz doğru cevapları gizli.
+**Kanıt:** `src/app/admin.php`, `src/database/init/01_schema.sql`, `src/database/init/03_security.sql` ve `tests/admin_integration_test.php`. Örnek arşivinde `examples.is_active` kullanılır; üye listesi `vw_users_masked` içinden okunur ve app rolüne yalnız `users.status` UPDATE izni verilir. Test dashboard view'ını, CSRF/rol kapısını, birden çok konu ve dil çevirilerini, arşivlemeyi, duplicate/validation hatalarını ve quizin tek doğru şık kuralını doğrular. PHP syntax ile tam yerel Compose test paketi geçti; CI workflow da admin entegrasyonunu çalıştırır.
+
+**Kabul:** İstenen içerik türleri yönetici tarafından yönetilebilir; yönetici alanı üyelere kapalı; quiz doğru cevapları çözüm ekranına sızmaz.
 
 ### 7. Yeterli örnek içerik ve ilişkiler
 

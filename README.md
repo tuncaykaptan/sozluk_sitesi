@@ -1,6 +1,6 @@
 # Yazılım Terimleri Sözlüğü
 
-Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üyelik, kişisel favoriler, quiz çözme ve sonuç geçmişini içeriyor. Quiz örnek içeriği 7. aşamada eklenecek; tam yönetim ekranları sonraki aşamada.
+Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üyelik, kişisel favoriler, quiz çözme/sonuç geçmişi ve rol korumalı yönetim ekranlarını içeriyor. Quiz örnek içeriği 7. aşamada eklenecek.
 
 ## Teknolojiler
 
@@ -16,8 +16,9 @@ Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavraml
 - `/concepts/{slug}` kavramın çevirilerini, konularını ve dil başına kullanım örneklerini gösterir.
 - Giriş yapan kullanıcı katalog veya kavram ayrıntısından favori ekler/çıkarır; `/me/favorites` kişisel listesini gösterir.
 - `/quizzes` aktif testleri dil ve zorlukla filtreler; giriş yapan kullanıcı test çözebilir ve `/me/quiz-attempts` üzerinden sonuçlarını izler.
+- `/admin` ve altındaki yönetim bölümleri yalnızca yöneticilere açıktır. Kavram, çeviri, dil, konu, kullanım örneği, test/soru/şık ve üye durumu yönetilir; kullanıcı e-postaları maskeli gösterilir.
 
-`/health`, katalog/kavram, üyelik, favoriler, `/quizzes`, `/quizzes/{quizId}/attempts`, `/attempts/{attemptId}`, cevap/bitirme/sonuç yolları, `/me/quiz-attempts` ve rol kontrollü `/admin` mevcut route'lardır. `/admin` erişim kapısı hazırdır; içerik yönetim ekranları sonraki aşamadadır. Yerel veritabanına aktif quiz içeriği 7. aşamada eklenecek.
+`/health`, katalog/kavram, üyelik, favoriler, quiz/deneme/sonuç ve `/admin`, `/admin/concepts`, `/admin/languages`, `/admin/topics`, `/admin/examples`, `/admin/quizzes`, `/admin/users` yolları mevcuttur. Yönetim yazmaları CSRF korumalıdır; quiz sorusu ve doğru şık tek transaction içinde kaydedilir. Yerel veritabanına aktif quiz örnek içeriği 7. aşamada eklenecek.
 
 ## Üyelik ve ilk yönetici
 
@@ -46,6 +47,14 @@ docker compose up --build
 
 Uygulama `http://localhost:8080` adresinde, MySQL ise yerel makinede `127.0.0.1:3307` portunda açılır. PHP uygulaması veritabanına Compose içindeki `db` servis adıyla bağlanır. Arka planda çalıştırmak için `docker compose up --build -d`, durdurmak için `docker compose down` kullanın.
 
+Aşama 6'dan önce oluşturulmuş bir MySQL volume'unu kullanıyorsanız, bir kez şu geçişi çalıştırın:
+
+```bash
+docker compose exec -T db sh -lc 'mysql --user=root --password="$MYSQL_ROOT_PASSWORD" sozluk' < src/database/migrations/006_admin_panel.sql
+```
+
+Yeni bir veritabanı `src/database/init/` içindeki güncel şemayla kurulur; bu geçiş mevcut eski volume'lar içindir.
+
 ## Canlı erişim
 
 Proje henüz canlıya dağıtılmadı. Canlı URL ve `/health` adresi, yerel geliştirme tamamlanıp son dağıtım yapıldığında `SUBMISSION.json` dosyasına eklenecek.
@@ -64,6 +73,7 @@ docker compose exec -T web php /var/www/project/tests/wait_for_database.php
 docker compose exec -T web php /var/www/project/tests/auth_integration_test.php
 docker compose exec -T web php /var/www/project/tests/favorites_integration_test.php
 docker compose exec -T web php /var/www/project/tests/quiz_integration_test.php
+docker compose exec -T web php /var/www/project/tests/admin_integration_test.php
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
 docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh

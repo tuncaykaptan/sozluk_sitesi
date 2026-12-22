@@ -59,11 +59,27 @@ grant_counts="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --batch --skip-column-nam
          WHERE User = 'sozluk_application'
            AND Db = 'sozluk'
            AND Table_name = 'users'
-           AND (FIND_IN_SET('Insert', Table_priv) > 0 OR FIND_IN_SET('Update', Table_priv) > 0))
+           AND (FIND_IN_SET('Insert', Table_priv) > 0 OR FIND_IN_SET('Update', Table_priv) > 0)),
+        ',',
+        (SELECT COUNT(*)
+         FROM mysql.columns_priv
+         WHERE User = 'sozluk_application'
+           AND Db = 'sozluk'
+           AND Table_name = 'users'
+           AND Column_name = 'status'
+           AND FIND_IN_SET('Update', Column_priv) > 0),
+        ',',
+        (SELECT COUNT(*)
+         FROM mysql.columns_priv
+         WHERE User = 'sozluk_application'
+           AND Db = 'sozluk'
+           AND Table_name = 'users'
+           AND NOT (Column_name = 'user_id' AND FIND_IN_SET('Select', Column_priv) > 0)
+           AND NOT (Column_name = 'status' AND FIND_IN_SET('Update', Column_priv) > 0))
     );
 ")"
 
-if [ "$grant_counts" != "19,8,6,2,2,0,0,0,8,0" ]; then
+if [ "$grant_counts" != "19,8,6,2,2,0,0,0,8,0,1,0" ]; then
     echo "Database schema inventory or role grants differ from the approved allowlist." >&2
     exit 1
 fi

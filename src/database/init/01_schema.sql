@@ -108,9 +108,11 @@ CREATE TABLE examples (
     example_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     concept_id BIGINT UNSIGNED NOT NULL,
     display_order SMALLINT UNSIGNED NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     PRIMARY KEY (example_id),
     CONSTRAINT uq_examples_concept_order UNIQUE (concept_id, display_order),
     CONSTRAINT chk_examples_positive_order CHECK (display_order > 0),
+    CONSTRAINT chk_examples_active CHECK (is_active IN (0, 1)),
     CONSTRAINT fk_examples_concept FOREIGN KEY (concept_id) REFERENCES concepts (concept_id)
         ON UPDATE RESTRICT ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

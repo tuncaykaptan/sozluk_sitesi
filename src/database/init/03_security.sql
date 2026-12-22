@@ -13,6 +13,7 @@ GRANT SELECT ON sozluk.roles TO 'sozluk_application';
 -- Member registration is exposed only through a definer procedure; the app
 -- may read only IDs and cannot directly insert accounts or change their roles.
 GRANT SELECT (user_id), DELETE ON sozluk.users TO 'sozluk_application';
+GRANT UPDATE (status) ON sozluk.users TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE ON sozluk.languages TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE ON sozluk.concepts TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE, DELETE ON sozluk.concept_translations TO 'sozluk_application';
