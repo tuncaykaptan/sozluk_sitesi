@@ -121,7 +121,7 @@ Performans için:
 - FK kolonları, favorilerde `(user_id, created_at)`, denemelerde `(user_id, submitted_at)`, quiz sorularında `(quiz_id, position)` indekslenir.
 - Liste ekranları sayfalı sorgulanır; yalnızca gereken kolonlar seçilir. Sorgular `EXPLAIN` ile incelenir ve gerçekçi seed veriyle doğrulanır.
 
-Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlanmış kayıtları okur. Terim ve açıklama araması `concept_translations` FULLTEXT indeksiyle desteklenir; terim alt-dizesi eşleşmesi de kullanıcı aramasını tamamlar. PDO yerel hazırlanmış ifadeleri kullanır. Katalog 12 kayıtlık sayfalara ayrılır; bağlantılar ve filtreler HTML çıktısında kaçışlanır.
+Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlanmış kayıtları okur. Terim ve açıklama araması `concept_translations` FULLTEXT indeksiyle desteklenir; terim alt-dizesi eşleşmesi de kullanıcı aramasını tamamlar. PDO yerel hazırlanmış ifadeleri kullanır. Katalog 12 kayıtlık sayfalara ayrılır; bağlantılar ve filtreler HTML çıktısında kaçışlanır. Seed SQL'i `SET NAMES utf8mb4` ile çalışır; PDO bağlantısı da açıkça `utf8mb4` kullanır.
 
 ## Mimari Kararlar (ADR)
 

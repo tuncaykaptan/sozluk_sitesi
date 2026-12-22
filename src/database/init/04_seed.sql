@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 USE sozluk;
 
 INSERT IGNORE INTO roles (code, display_name) VALUES

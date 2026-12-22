@@ -65,6 +65,35 @@ if ($abstraction !== 'soyutlama') {
     throw new RuntimeException('The seeded Turkish abstraction translation was not found.');
 }
 
+$turkishSeedValues = $pdo->query(
+    "SELECT
+        (SELECT native_name FROM languages WHERE code = 'tr') AS language_name,
+        (SELECT display_name FROM roles WHERE code = 'member') AS member_role,
+        (SELECT tt.name FROM topic_translations tt
+         JOIN topics t ON t.topic_id = tt.topic_id
+         JOIN languages l ON l.language_id = tt.language_id
+         WHERE t.slug = 'software-fundamentals' AND l.code = 'tr') AS topic_name,
+        (SELECT ct.definition FROM concept_translations ct
+         JOIN concepts c ON c.concept_id = ct.concept_id
+         JOIN languages l ON l.language_id = ct.language_id
+         WHERE c.slug = 'abstraction' AND l.code = 'tr') AS definition,
+        (SELECT et.example_text FROM example_translations et
+         JOIN examples e ON e.example_id = et.example_id
+         JOIN concepts c ON c.concept_id = e.concept_id
+         JOIN languages l ON l.language_id = et.language_id
+         WHERE c.slug = 'abstraction' AND e.display_order = 1 AND l.code = 'tr') AS example_text"
+)->fetch();
+
+if (
+    $turkishSeedValues['language_name'] !== 'Türkçe'
+    || $turkishSeedValues['member_role'] !== 'Üye'
+    || $turkishSeedValues['topic_name'] !== 'Yazılım Temelleri'
+    || $turkishSeedValues['definition'] !== 'Gereksiz ayrıntıları gizleyip önemli özellikleri öne çıkararak karmaşıklığı yönetme yaklaşımı.'
+    || $turkishSeedValues['example_text'] !== 'Bir veritabanı arayüzü, temel depolama ayrıntılarını soyutlar.'
+) {
+    throw new RuntimeException('Seeded Turkish text must be stored and returned as valid UTF-8.');
+}
+
 $computed = $pdo->query(
     "SELECT fn_mask_email('learner@example.test') AS masked_email,
             fn_quiz_score_percent(3, 4) AS score_percent"
