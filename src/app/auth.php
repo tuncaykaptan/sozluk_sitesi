@@ -185,6 +185,7 @@ function app_auth_navigation(): string
     $navigation = '<nav class="account-nav" aria-label="Hesap"><span class="header-user">Merhaba, '
         . app_html_escape($user['display_name']) . '</span>';
     $navigation .= '<a href="/me/favorites">Favorilerim</a>';
+    $navigation .= '<a href="/quizzes">Testler</a><a href="/me/quiz-attempts">Test geçmişim</a>';
     if ($user['role_code'] === 'admin') {
         $navigation .= '<a href="/admin">Yönetim</a>';
     }

@@ -81,11 +81,13 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ### 5. Quiz çözme ve sonuç geçmişi
 
-- [ ] Quiz kataloğunu aktif quizler, dil ve zorluk bilgileriyle göster.
-- [ ] Quiz başlatma, soru/şık gösterme, cevap kaydetme ve bitirme akışlarını mevcut procedure/view'larla bağla.
-- [ ] Doğru cevap bayrağını cevap gönderilmeden tarayıcıya sızdırma.
-- [ ] Sonuç ekranı ile yalnızca giriş yapan kullanıcının quiz geçmişini ekle.
-- [ ] Quiz sahipliği, geçersiz şık, tekrar cevap, tamamlanmış denemeyi değiştirme ve puan hesaplama durumlarını test et.
+- [x] Quiz kataloğunu aktif quizler, dil ve zorluk bilgileriyle göster.
+- [x] Quiz başlatma, soru/şık gösterme, cevap kaydetme ve bitirme akışlarını mevcut procedure/view'larla bağla.
+- [x] Doğru cevap bayrağını cevap gönderilmeden tarayıcıya sızdırma.
+- [x] Sonuç ekranı ile yalnızca giriş yapan kullanıcının quiz geçmişini ekle.
+- [x] Quiz sahipliği, geçersiz şık, tekrar cevap, tamamlanmış denemeyi değiştirme ve puan hesaplama durumlarını test et.
+
+**Kanıt:** `tests/quiz_integration_test.php` aktif katalog, dil/zorluk, cevap gizliliği, oturum sahipliği, tekrar yanıt güncelleme, tamamlanan deneme kilidi, puan ve kişisel geçmişi doğrular. `sp_save_attempt_answer`, `sp_finalize_quiz_attempt`, `vw_quiz_choices`, `vw_quiz_catalog`, `vw_quiz_attempt_history` ve `fn_quiz_score_percent` mevcut veritabanı nesneleri kullanılır.
 
 **Kabul:** Quiz baştan sona çözülebilir; puan DB rutiniyle hesaplanır; kullanıcı yalnızca kendi geçmişini görür.
 
