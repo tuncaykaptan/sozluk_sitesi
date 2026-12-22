@@ -71,10 +71,12 @@ try {
         'INSERT INTO choice_translations (choice_id, language_id, choice_text) VALUES (?, ?, ?)'
     );
     $questions = [];
-    foreach ([
+    foreach (
+        [
         ['What does abstraction do?', 'SECRET-ANSWER-EXPLANATION', 'Hides details', 'Shows every detail', 1],
         ['Which option is correct here?', 'SECRET-SECOND-EXPLANATION', 'Incorrect option', 'Correct option', 2],
-    ] as $index => [$prompt, $explanation, $firstText, $secondText, $correctPosition]) {
+        ] as $index => [$prompt, $explanation, $firstText, $secondText, $correctPosition]
+    ) {
         $position = $index + 1;
         $questionInsert->execute([$quizId, $conceptId, $position]);
         $questionId = (int) $pdo->lastInsertId();

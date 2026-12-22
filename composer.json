@@ -1,0 +1,13 @@
+{
+  "name": "tuncaykaptan/sozluk-sitesi",
+  "type": "project",
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^4.0"
+  },
+  "scripts": {
+    "lint": "phpcs --standard=phpcs.xml.dist --warning-severity=0"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

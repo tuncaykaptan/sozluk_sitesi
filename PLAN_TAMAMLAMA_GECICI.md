@@ -118,12 +118,14 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ### 8. Kalite, güvenlik ve ödev kanıtları
 
-- [ ] Saf yardımcı/iş mantığı için birim testlerini, PDO/HTTP akışları için entegrasyon testlerini tamamla.
-- [ ] PHP sözdizimi kontrolünün yanına otomatik kod stili linter'ı ekle ve CI'da çalıştır.
-- [ ] Hata durumlarında kullanıcıya sır göstermeden temel sunucu loglaması ekle.
-- [ ] Constraint, prosedür, view, fonksiyon, masking, rol yetkisi, FULLTEXT/EXPLAIN kanıtlarını test raporunda eşleştir.
-- [ ] CI'ı temiz MySQL hacmiyle çalıştır; tüm testler yeşil olmadan PR birleştirme.
-- [ ] `docs/04_TEST_REPORT.md` dosyasına gerçek komutları ve son CI sonucunu yaz.
+- [x] Saf yardımcı/iş mantığı için birim testlerini, PDO/HTTP akışları için entegrasyon testlerini tamamla.
+- [x] PHP sözdizimi kontrolünün yanına otomatik kod stili linter'ı ekle ve CI'da çalıştır.
+- [x] Hata durumlarında kullanıcıya sır göstermeden temel sunucu loglaması ekle.
+- [x] Constraint, prosedür, view, fonksiyon, masking, rol yetkisi, FULLTEXT/EXPLAIN kanıtlarını test raporunda eşleştir.
+- [x] CI'ı temiz MySQL hacmiyle çalıştır; tüm testler yeşil olmadan PR birleştirme.
+- [x] `docs/04_TEST_REPORT.md` dosyasına gerçek komutları ve son CI sonucunu yaz.
+
+**Kanıt:** `composer lint` PHPCS/PSR-12 çalıştırır; `tests/unit_test.php` saf kayıt ve kimlik doğrulama doğrulamasını, güvenli log biçimini test eder. `routes.php` beklenmeyen hata mesajı veya form/veri içeriği loglamadan sunucu error log'una route kategorisi ve exception sınıfı yazar. Veritabanı metadata testi 19 CHECK, 29 FK, 19 PK ve 12 UNIQUE kısıtını; 6 stored procedure, 8 view ve 2 fonksiyonu doğrular. FULLTEXT `EXPLAIN`, maskeli view ve izin allowlist testleri de `docs/04_TEST_REPORT.md` tablosunda dosyalarla eşleştirildi. CI aynı kontrolleri temiz Docker Compose/MySQL kurulumunda çalıştırır.
 
 **Kabul:** Test, lint ve CI komutları tekrar çalıştırılabilir; rapordaki her iddianın test veya metadata kanıtı var.
 

@@ -153,7 +153,6 @@ try {
         'password_confirm' => 'Another-Test-Pass-43',
     ]);
     $assert($duplicate['status'] === 422, 'A duplicate email should be rejected with a Turkish validation message.');
-
 } finally {
     app_end_authenticated_session();
     if ($userId !== null) {

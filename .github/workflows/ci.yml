@@ -13,6 +13,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - name: Install coding standard tool
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run PHP_CodeSniffer
+        run: composer lint
+
       - name: Start PHP and MySQL services
         run: |
           cp .env.example .env
@@ -23,6 +36,7 @@ jobs:
 
       - name: Run tests
         run: |
+          docker compose exec -T web php /var/www/project/tests/unit_test.php
           docker compose exec -T web php /var/www/project/tests/health_test.php
           docker compose exec -T web php /var/www/project/tests/wait_for_database.php
           docker compose exec -T web php /var/www/project/tests/auth_integration_test.php

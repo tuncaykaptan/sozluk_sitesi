@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Sozluk">
+    <description>Project PHP style checks.</description>
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="PSR12">
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+</ruleset>

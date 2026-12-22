@@ -70,8 +70,11 @@ Proje henüz canlıya dağıtılmadı. Canlı URL ve `/health` adresi, yerel gel
 ## Kontroller
 
 ```bash
+composer install
+composer lint
 find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
 php tests/health_test.php
+php tests/unit_test.php
 ```
 
 MySQL entegrasyon kontrolleri için Compose servisleri çalışırken:
