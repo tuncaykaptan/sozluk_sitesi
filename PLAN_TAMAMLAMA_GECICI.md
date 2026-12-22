@@ -38,7 +38,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Test raporunda mevcut test kapsamını, komutları ve eksik PHP kullanıcı yetkilendirmesini açıkla.
 - [x] Ürün kodu değişmedi; bu aşamada yalnızca dokümanlar düzenlendi.
 
-**Kanıt:** `docs/01_PRD.md`, `docs/02_ARCHITECTURE.md`, `README.md` ve `docs/04_TEST_REPORT.md` mevcut route ve özellik durumunu aynı biçimde anlatır. Lint/test ve HTTP sonuçları test raporunda; [GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51107458043) başarılı.
+**Kanıt:** `docs/01_PRD.md`, `docs/02_ARCHITECTURE.md`, `README.md` ve `docs/04_TEST_REPORT.md` mevcut route ve özellik durumunu aynı biçimde anlatır. Lint/test ve HTTP sonuçları test raporunda; [main dalındaki GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51109539160) başarılı.
 
 **Kabul:** PRD, mimari, README ve test raporu mevcut kodla çelişmiyor; notebook'taki zorunlu başlıklar korunuyor.
 
@@ -50,7 +50,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Uygulama root hesabı kullanmıyor; mevcut public-only HTTP yollarında üye/yönetici PHP kontrolü yok. Bu durum mimaride açıkça yazıldı ve PHP kontrollerinin hesap/yönetim aşamalarında ekleneceği belirtildi.
 - [x] App hesabı testleri, rapor rolü/şema envanteri metadata testi ve tüm test adımları GitHub Actions CI iş akışına eklendi.
 
-**Kanıt:** `database_integration_test.php` uygulama rolünün root olmadığını, raw kullanıcı/favori/yanıt tablolarını okuyamadığını, view maskelemesini, rutin ve quiz akışını doğrular. `database_security_metadata_test.sh` MySQL metadata'sında 19 tablo, 8 view, 4 procedure, 2 function, yalnızca 2 rapor okuyucu view izni ve şema çapında grant bulunmadığını doğrular. [GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51107458043) tüm testleri geçti.
+**Kanıt:** `database_integration_test.php` uygulama rolünün root olmadığını, raw kullanıcı/favori/yanıt tablolarını okuyamadığını, view maskelemesini, rutin ve quiz akışını doğrular. `database_security_metadata_test.sh` MySQL metadata'sında 19 tablo, 8 view, 4 procedure, 2 function, yalnızca 2 rapor okuyucu view izni ve şema çapında grant bulunmadığını doğrular. [main dalındaki GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51109539160) tüm testleri geçti.
 
 **Kabul:** Uygulama root kullanmıyor; etkin izinler gerekli işlemlerle sınırlı; maskelenmiş görünümün davranışı testli.
 
