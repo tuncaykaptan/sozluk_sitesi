@@ -1,6 +1,6 @@
 # Yazılım Terimleri Sözlüğü
 
-Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üye kayıt/giriş/çıkış ve kişisel favori akışlarını içeriyor. Quiz ve tam yönetim ekranları sonraki aşamalarda.
+Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üyelik, kişisel favoriler, quiz çözme ve sonuç geçmişini içeriyor. Quiz örnek içeriği 7. aşamada eklenecek; tam yönetim ekranları sonraki aşamada.
 
 ## Teknolojiler
 
@@ -15,12 +15,13 @@ Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavraml
 - Arama Türkçe ve İngilizce dahil etkin çevirilerde çalışır. Varsayılan Türkçe katalogta Türkçe karşılığı bulunmayan kavramlar gösterilmez.
 - `/concepts/{slug}` kavramın çevirilerini, konularını ve dil başına kullanım örneklerini gösterir.
 - Giriş yapan kullanıcı katalog veya kavram ayrıntısından favori ekler/çıkarır; `/me/favorites` kişisel listesini gösterir.
+- `/quizzes` aktif testleri dil ve zorlukla filtreler; giriş yapan kullanıcı test çözebilir ve `/me/quiz-attempts` üzerinden sonuçlarını izler.
 
-`/health`, `/`, `/concepts`, `/concepts/{slug}`, `/auth/register`, `/auth/login`, `/auth/logout`, `/me/favorites`, `POST /favorites/{conceptId}` ve rol kontrollü `/admin` mevcut route'lardır. `/admin` erişim kapısı hazırdır; içerik yönetim ekranları ve quiz route'ları sonraki aşamadadır.
+`/health`, katalog/kavram, üyelik, favoriler, `/quizzes`, `/quizzes/{quizId}/attempts`, `/attempts/{attemptId}`, cevap/bitirme/sonuç yolları, `/me/quiz-attempts` ve rol kontrollü `/admin` mevcut route'lardır. `/admin` erişim kapısı hazırdır; içerik yönetim ekranları sonraki aşamadadır. Yerel veritabanına aktif quiz içeriği 7. aşamada eklenecek.
 
 ## Üyelik ve ilk yönetici
 
-`/auth/register` üzerinden kayıt olan hesaplar her zaman normal üyedir; formdan rol seçilemez. Başarılı kayıttan sonra kullanıcı otomatik giriş yapar. Giriş, çıkış ve favori formları CSRF korumalıdır. Giriş yapan kullanıcı katalog ve kavram ayrıntısından favori ekleyip çıkarabilir; listesi `/me/favorites` adresindedir.
+`/auth/register` üzerinden kayıt olan hesaplar her zaman normal üyedir; formdan rol seçilemez. Başarılı kayıttan sonra kullanıcı otomatik giriş yapar. Giriş, çıkış, favori ve quiz yazma formları CSRF korumalıdır. Giriş yapan kullanıcı katalog ve kavram ayrıntısından favori ekleyip çıkarabilir; listesi `/me/favorites` adresindedir. Quiz sonuçları `/me/quiz-attempts` ekranında görünür.
 
 Yerel ortamda ilk yöneticiyi oluşturmak için:
 
@@ -62,6 +63,7 @@ MySQL entegrasyon kontrolleri için Compose servisleri çalışırken:
 docker compose exec -T web php /var/www/project/tests/wait_for_database.php
 docker compose exec -T web php /var/www/project/tests/auth_integration_test.php
 docker compose exec -T web php /var/www/project/tests/favorites_integration_test.php
+docker compose exec -T web php /var/www/project/tests/quiz_integration_test.php
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
 docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh

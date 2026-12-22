@@ -6,6 +6,7 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/concepts.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/favorites.php';
+require_once __DIR__ . '/quizzes.php';
 
 /** @return array{status: int, content_type: string, body: string, headers?: array<string, string>} */
 function app_response_for_request(
@@ -84,6 +85,42 @@ function app_response_for_request(
             return app_render_favorites($pdo, $user['user_id'], $query);
         }
 
+        if ($method === 'POST' && preg_match('#^/quizzes/([1-9][0-9]{0,18})/attempts$#', $path, $matches) === 1) {
+            if (app_current_user() === null) {
+                return app_redirect('/auth/login');
+            }
+            $quizId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($quizId === false || $quizId < 1) {
+                return app_quiz_error_page('Test bulunamadı.', 404);
+            }
+            $pdo ??= app_database_connection();
+            return app_handle_quiz_start($pdo, $quizId, $post);
+        }
+
+        if ($method === 'POST' && preg_match('#^/attempts/([1-9][0-9]{0,18})/answers$#', $path, $matches) === 1) {
+            if (app_current_user() === null) {
+                return app_redirect('/auth/login');
+            }
+            $attemptId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($attemptId === false || $attemptId < 1) {
+                return app_quiz_error_page('Test denemesi bulunamadı.', 404);
+            }
+            $pdo ??= app_database_connection();
+            return app_handle_quiz_answer($pdo, $attemptId, $post);
+        }
+
+        if ($method === 'POST' && preg_match('#^/attempts/([1-9][0-9]{0,18})/submit$#', $path, $matches) === 1) {
+            if (app_current_user() === null) {
+                return app_redirect('/auth/login');
+            }
+            $attemptId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($attemptId === false || $attemptId < 1) {
+                return app_quiz_error_page('Test denemesi bulunamadı.', 404);
+            }
+            $pdo ??= app_database_connection();
+            return app_handle_quiz_submit($pdo, $attemptId, $post);
+        }
+
         if ($method === 'GET' && $path === '/admin') {
             $user = app_current_user();
             if ($user === null) {
@@ -114,6 +151,59 @@ function app_response_for_request(
                     . '<a class="button-link" href="/concepts">Kataloğa dön</a></section></main>',
                 405,
             );
+        }
+
+        if ($path === '/quizzes') {
+            $pdo ??= app_database_connection();
+            return app_render_quiz_catalog($pdo, $query);
+        }
+
+        if ($path === '/me/quiz-attempts') {
+            $user = app_current_user();
+            if ($user === null) {
+                return app_redirect('/auth/login');
+            }
+            $pdo ??= app_database_connection();
+            return app_render_quiz_history($pdo, $user['user_id']);
+        }
+
+        if (preg_match('#^/attempts/([1-9][0-9]{0,18})/result$#', $path, $matches) === 1) {
+            $user = app_current_user();
+            if ($user === null) {
+                return app_redirect('/auth/login');
+            }
+            $attemptId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($attemptId === false || $attemptId < 1) {
+                return app_quiz_error_page('Test denemesi bulunamadı.', 404);
+            }
+            $pdo ??= app_database_connection();
+            $attempt = app_get_user_quiz_attempt($pdo, $user['user_id'], $attemptId);
+            return $attempt === null
+                ? app_quiz_error_page('Test denemesi bulunamadı.', 404)
+                : app_render_quiz_result($attempt);
+        }
+
+        if (preg_match('#^/attempts/([1-9][0-9]{0,18})$#', $path, $matches) === 1) {
+            $user = app_current_user();
+            if ($user === null) {
+                return app_redirect('/auth/login');
+            }
+            $attemptId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($attemptId === false || $attemptId < 1) {
+                return app_quiz_error_page('Test denemesi bulunamadı.', 404);
+            }
+            $pdo ??= app_database_connection();
+            $attempt = app_get_user_quiz_attempt($pdo, $user['user_id'], $attemptId);
+            if ($attempt === null) {
+                return app_quiz_error_page('Test denemesi bulunamadı.', 404);
+            }
+            if ($attempt['status'] === 'completed') {
+                return app_redirect('/attempts/' . $attemptId . '/result');
+            }
+            $notice = app_scalar_query_value($query['status'] ?? '') === 'answered'
+                ? 'Yanıtın kaydedildi. Doğru yanıtlar test sonunda gösterilir.'
+                : '';
+            return app_render_quiz_attempt($pdo, $attempt, notice: $notice);
         }
 
         $isCatalogPath = $path === '/' || $path === '/concepts';
