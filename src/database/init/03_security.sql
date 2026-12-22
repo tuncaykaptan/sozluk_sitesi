@@ -10,9 +10,9 @@ CREATE ROLE 'sozluk_report_reader';
 -- identity data is available only through the masked view; raw users SELECT
 -- is intentionally not granted to the application role.
 GRANT SELECT ON sozluk.roles TO 'sozluk_application';
--- The app may create/remove accounts and use only the identifier for cleanup;
--- raw email and password_hash remain unreadable outside the definer view.
-GRANT SELECT (user_id), INSERT, UPDATE, DELETE ON sozluk.users TO 'sozluk_application';
+-- Member registration is exposed only through a definer procedure; the app
+-- may read only IDs and cannot directly insert accounts or change their roles.
+GRANT SELECT (user_id), DELETE ON sozluk.users TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE ON sozluk.languages TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE ON sozluk.concepts TO 'sozluk_application';
 GRANT SELECT, INSERT, UPDATE, DELETE ON sozluk.concept_translations TO 'sozluk_application';
@@ -43,6 +43,8 @@ GRANT EXECUTE ON PROCEDURE sozluk.sp_add_favorite TO 'sozluk_application';
 GRANT EXECUTE ON PROCEDURE sozluk.sp_remove_favorite TO 'sozluk_application';
 GRANT EXECUTE ON PROCEDURE sozluk.sp_save_attempt_answer TO 'sozluk_application';
 GRANT EXECUTE ON PROCEDURE sozluk.sp_finalize_quiz_attempt TO 'sozluk_application';
+GRANT EXECUTE ON PROCEDURE sozluk.sp_register_member TO 'sozluk_application';
+GRANT EXECUTE ON PROCEDURE sozluk.sp_auth_user_by_email TO 'sozluk_application';
 GRANT EXECUTE ON FUNCTION sozluk.fn_mask_email TO 'sozluk_application';
 GRANT EXECUTE ON FUNCTION sozluk.fn_quiz_score_percent TO 'sozluk_application';
 

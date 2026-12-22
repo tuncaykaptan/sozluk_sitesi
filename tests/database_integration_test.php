@@ -136,19 +136,17 @@ if ($correctAnswerColumn !== false) {
 $pdo->beginTransaction();
 
 try {
-    $roleId = (int) $pdo->query("SELECT role_id FROM roles WHERE code = 'member'")->fetchColumn();
     $conceptId = (int) $pdo->query("SELECT concept_id FROM concepts WHERE slug = 'abstraction'")->fetchColumn();
 
-    $createUser = $pdo->prepare(
-        'INSERT INTO users (role_id, display_name, email, password_hash) VALUES (?, ?, ?, ?)'
-    );
+    $createUser = $pdo->prepare('CALL sp_register_member(?, ?, ?)');
     $createUser->execute([
-        $roleId,
         'Integration Test Member',
         'integration-test@example.test',
         password_hash('test-only-password', PASSWORD_DEFAULT),
     ]);
-    $userId = (int) $pdo->lastInsertId();
+    $createdUser = $createUser->fetch();
+    $createUser->closeCursor();
+    $userId = (int) $createdUser['user_id'];
 
     $addFavorite = $pdo->prepare('CALL sp_add_favorite(?, ?)');
     $addFavorite->execute([$userId, $conceptId]);
@@ -215,21 +213,19 @@ $quizId = null;
 $attemptId = null;
 
 try {
-    $roleId = (int) $pdo->query("SELECT role_id FROM roles WHERE code = 'member'")->fetchColumn();
     $conceptId = (int) $pdo->query("SELECT concept_id FROM concepts WHERE slug = 'abstraction'")->fetchColumn();
     $englishId = (int) $pdo->query("SELECT language_id FROM languages WHERE code = 'en'")->fetchColumn();
     $suffix = bin2hex(random_bytes(6));
 
-    $createUser = $pdo->prepare(
-        'INSERT INTO users (role_id, display_name, email, password_hash) VALUES (?, ?, ?, ?)'
-    );
+    $createUser = $pdo->prepare('CALL sp_register_member(?, ?, ?)');
     $createUser->execute([
-        $roleId,
         'Quiz Integration Member',
         'quiz-' . $suffix . '@example.test',
         password_hash('test-only-password', PASSWORD_DEFAULT),
     ]);
-    $integrationUserId = (int) $pdo->lastInsertId();
+    $createdUser = $createUser->fetch();
+    $createUser->closeCursor();
+    $integrationUserId = (int) $createdUser['user_id'];
 
     $createQuiz = $pdo->prepare(
         'INSERT INTO quizzes (slug, difficulty, is_active, created_by) VALUES (?, 1, TRUE, ?)'

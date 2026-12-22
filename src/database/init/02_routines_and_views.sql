@@ -12,6 +12,8 @@ DROP PROCEDURE IF EXISTS sp_finalize_quiz_attempt;
 DROP PROCEDURE IF EXISTS sp_save_attempt_answer;
 DROP PROCEDURE IF EXISTS sp_remove_favorite;
 DROP PROCEDURE IF EXISTS sp_add_favorite;
+DROP PROCEDURE IF EXISTS sp_auth_user_by_email;
+DROP PROCEDURE IF EXISTS sp_register_member;
 DROP FUNCTION IF EXISTS fn_quiz_score_percent;
 DROP FUNCTION IF EXISTS fn_mask_email;
 
@@ -46,6 +48,45 @@ BEGIN
     END IF;
 
     RETURN ROUND((p_correct / p_total) * 100, 2);
+END$$
+
+CREATE PROCEDURE sp_register_member(
+    IN p_display_name VARCHAR(100),
+    IN p_email VARCHAR(254),
+    IN p_password_hash VARCHAR(255)
+)
+SQL SECURITY DEFINER
+BEGIN
+    DECLARE v_member_role_id TINYINT UNSIGNED DEFAULT NULL;
+
+    IF p_display_name IS NULL OR CHAR_LENGTH(TRIM(p_display_name)) NOT BETWEEN 2 AND 100
+       OR p_email IS NULL OR CHAR_LENGTH(TRIM(p_email)) NOT BETWEEN 3 AND 254
+       OR p_password_hash IS NULL OR CHAR_LENGTH(p_password_hash) < 20 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Registration data is invalid';
+    END IF;
+
+    SELECT role_id INTO v_member_role_id FROM roles WHERE code = 'member' LIMIT 1;
+    IF v_member_role_id IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'The member role is not configured';
+    END IF;
+
+    INSERT INTO users (role_id, display_name, email, password_hash, status)
+    VALUES (v_member_role_id, TRIM(p_display_name), LOWER(TRIM(p_email)), p_password_hash, 'active');
+
+    SELECT u.user_id, u.display_name, r.code AS role_code
+    FROM users u
+    JOIN roles r ON r.role_id = u.role_id
+    WHERE u.user_id = LAST_INSERT_ID();
+END$$
+
+CREATE PROCEDURE sp_auth_user_by_email(IN p_email VARCHAR(254))
+SQL SECURITY DEFINER
+BEGIN
+    SELECT u.user_id, u.display_name, u.password_hash, u.status, r.code AS role_code
+    FROM users u
+    JOIN roles r ON r.role_id = u.role_id
+    WHERE u.email = (LOWER(TRIM(p_email)) COLLATE utf8mb4_unicode_ci)
+    LIMIT 1;
 END$$
 
 CREATE PROCEDURE sp_add_favorite(
