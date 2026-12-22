@@ -63,7 +63,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] İlk yöneticiyi yalnızca `APP_ENV=local` iken çalışan, Compose `tools` profilindeki `admin-bootstrap` CLI komutuyla oluşturma yolu eklendi. Root parolası yalnızca tek seferlik hizmete verilir.
 - [x] Üye/yönetici erişim kapısı, başarısız giriş, devre dışı hesap, CSRF, duplicate, rol taklidi ve oturum yenileme testleri eklendi.
 
-**Kanıt:** `tests/auth_integration_test.php` hesap akışlarını ve rol kapısını doğrular. `docker compose run --rm --build admin-bootstrap ...` komutu geçici hesapla yerelde çalıştırıldı; `admin` rolü doğrulanıp test hesabı silindi. HTTP kontrolü oturum cookie'sinde `HttpOnly` ve `SameSite=Lax` bulunduğunu doğruladı.
+**Kanıt:** `tests/auth_integration_test.php` hesap akışlarını ve rol kapısını doğrular. `docker compose run --rm --build admin-bootstrap ...` komutu geçici hesapla yerelde çalıştırıldı; `admin` rolü doğrulanıp test hesabı silindi. HTTP kontrolü oturum cookie'sinde `HttpOnly` ve `SameSite=Lax` bulunduğunu doğruladı. [Aşama 3 PR CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51122034049) geçti.
 
 **Kabul:** Üye kaydolup oturum açıp kapatabiliyor; kullanıcı kendini yönetici yapamıyor; yetkisiz yönetici erişimi engelleniyor.
 
