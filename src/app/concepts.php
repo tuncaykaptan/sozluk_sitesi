@@ -319,7 +319,8 @@ function app_render_page(string $title, string $content, int $status = 200): arr
             . ' · Yazılım Terimleri Sözlüğü</title><link rel="stylesheet" href="/assets/site.css"></head>' . "\n"
             . '<body><header class="site-header"><a class="brand" href="/concepts" aria-label="Sözlük ana sayfa">'
             . '<span class="brand-mark" aria-hidden="true">{ }</span><span>kod<span class="brand-accent">sözlük</span></span>'
-            . '</a><span class="header-note">Yazılım dilini, kendi dilinde öğren.</span></header>' . "\n"
+            . '</a><span class="header-note">Yazılım dilini, kendi dilinde öğren.</span>'
+            . app_auth_navigation() . '</header>' . "\n"
             . $content . "\n" . '<footer class="site-footer">Yazılım kavramlarını bağlamıyla öğren.</footer></body></html>',
     ];
 }

@@ -16,7 +16,7 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 - Bir yönetici olarak, kavramları, çevirileri, dilleri, örnekleri, konuları, quizleri, üyeleri ve genel istatistikleri yönetmek istiyorum; böylece içeriği ve siteyi güncel tutarım.
 
 ## MVP Kapsamı
-- **Mevcut uygulama durumu:** Bu bölüm ürün hedefini tanımlar. Şu anda tamamlanan bölüm, yayımlanmış kavramların aranabildiği/filtrelenebildiği katalog ile kavram ayrıntısıdır. Üyelik, giriş, favoriler, quiz ve yönetim ekranları hedef kapsamındadır; henüz uygulama akışı olarak tamamlanmamıştır.
+- **Mevcut uygulama durumu:** Bu bölüm ürün hedefini tanımlar. Yayımlanmış kavram kataloğu ve ayrıntı ekranlarına ek olarak üye kayıt/giriş/çıkış akışları tamamlandı. Kayıtlar normal üye olur; ilk yönetici yerel, tek kullanımlık kurulum komutuyla belirlenir. Yönetim alanında yalnızca rol kapısı vardır; tam yönetim ekranı, favoriler ve quiz akışları sonraki aşamalardadır.
 - Ziyaretçilerin kavramları arayabilmesi; konu ve zorluk seviyesine göre listeleyebilmesi.
 - Bir kavramın birden fazla konuyla ilişkilendirilebilmesi.
 - Kavram ayrıntısında açıklama, farklı dillerde karşılıklar ve kullanım örneklerinin gösterilmesi.
@@ -36,5 +36,6 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 - **Karar:** Arayüz Türkçe kalır. Katalog araması etkin dillerdeki tüm karşılıkları tarar; varsayılan katalog Türkçe karşılığı olmayan kavramı göstermez. Kullanıcı içerik dilini seçebilir. Kavram ayrıntısı mevcut tüm dil karşılıklarını gösterir.
 - **Karar:** İlk içerik dilleri Türkçe ve İngilizcedir.
 - **Açık konu:** Quizlerde puanlama ve cevap açıklamalarının kullanıcıya gösterilme biçimi.
-- **Açık konu:** Parola sıfırlama ve ilk yönetici hesabını güvenli oluşturma akışı.
+- **Karar:** İlk yönetici yerel ve tek kullanımlık Compose CLI komutuyla oluşturulur; hesap önce normal üye olarak kaydolur.
+- **Açık konu:** Parola sıfırlama akışı.
 - **Açık konu:** Yönetici ekranındaki ilk sürüm istatistiklerinin kapsamı.

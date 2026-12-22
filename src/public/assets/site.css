@@ -22,6 +22,12 @@ button, input, select { font: inherit; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: #fff; background: var(--teal); font: 700 13px 'DM Sans', sans-serif; letter-spacing: -2px; }
 .brand-accent { color: var(--teal); }
 .header-note { color: #718087; font-size: 13px; }
+.account-nav { display: flex; align-items: center; gap: 14px; color: #516168; font-size: 12px; font-weight: 600; }
+.account-nav a:hover, .auth-switch a:hover { color: var(--teal-dark); }
+.account-register-link { padding: 8px 11px; border: 1px solid #d7e8e3; border-radius: 8px; color: var(--teal-dark); background: #f3faf8; }
+.header-user { color: #718087; }
+.logout-form { margin: 0; }
+.logout-form button { padding: 0; border: 0; color: var(--teal); background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
 .page-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 .hero { position: relative; overflow: hidden; margin: 35px 0 32px; padding: 42px 50px 44px; border-radius: 23px; color: #f8fffd; background: radial-gradient(circle at 88% 12%, rgba(85, 183, 165, .35), transparent 27%), linear-gradient(120deg, #123e42, #176e68 65%, #167d76); box-shadow: 0 20px 45px rgba(20, 89, 85, .15); }
 .hero::after { position: absolute; right: 8%; bottom: -110px; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; content: ''; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.025); }
@@ -104,12 +110,33 @@ button, input, select { font: inherit; }
 .usage-note { margin: 7px 0 0; color: #75848a; font-size: 11px; line-height: 1.6; }
 .not-found { margin-top: 55px; }
 .button-link { display: inline-block; padding: 10px 15px; border-radius: 8px; color: #fff; background: var(--teal); font-size: 11px; font-weight: 700; }
+.auth-shell { max-width: 500px; padding-top: 48px; padding-bottom: 55px; }
+.auth-card { padding: 30px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
+.auth-card h1 { margin: 0; font: 800 29px/1.2 Manrope, sans-serif; letter-spacing: -.8px; }
+.auth-card > .eyebrow { margin-bottom: 9px; color: #648e87; }
+.auth-intro { margin: 10px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.auth-form { display: grid; gap: 9px; }
+.auth-form label { margin-top: 7px; color: #4c5f65; font-size: 11px; font-weight: 700; }
+.auth-form input { width: 100%; padding: 11px 12px; border: 1px solid #dce5e7; border-radius: 8px; color: var(--ink); background: #fcfdfd; font-size: 13px; }
+.auth-form input:focus { border-color: #69b6ab; outline: 0; box-shadow: 0 0 0 3px rgba(55, 155, 142, .12); }
+.auth-submit { margin-top: 13px; padding: 12px 14px; border: 0; border-radius: 9px; color: #fff; background: var(--teal); font-size: 12px; font-weight: 700; cursor: pointer; }
+.auth-submit:hover { background: var(--teal-dark); }
+.auth-switch { margin: 19px 0 0; color: #75848a; text-align: center; font-size: 11px; }
+.auth-switch a { color: var(--teal); font-weight: 700; }
+.auth-errors, .auth-success { margin: 15px 0; padding: 12px 14px; border-radius: 9px; font-size: 12px; line-height: 1.6; }
+.auth-errors { border: 1px solid #f0d2d0; color: #853d3b; background: #fff4f2; }
+.auth-errors ul { margin: 0; padding-left: 17px; }
+.auth-success { border: 1px solid #cbe8dc; color: #276b51; background: #effaf4; }
+.admin-placeholder { max-width: 620px; margin: 45px auto; }
+.admin-placeholder .button-link { margin-top: 3px; }
 .site-footer { padding: 20px; border-top: 1px solid #e7ecef; color: #94a0a4; background: #fff; text-align: center; font-size: 10px; }
 .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; padding: 0; margin: -1px; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 760px) {
     .site-header { height: 65px; padding: 0 20px; }
     .header-note { display: none; }
+    .account-nav { gap: 9px; font-size: 11px; }
+    .header-user { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .page-shell { width: min(100% - 32px, 580px); }
     .hero { margin-top: 20px; padding: 31px 24px 28px; border-radius: 18px; }
     .hero h1 { font-size: 33px; }
@@ -129,6 +156,8 @@ button, input, select { font: inherit; }
 @media (max-width: 480px) {
     .hero h1 { font-size: 29px; }
     .hero-copy { font-size: 12px; }
+    .auth-shell { padding-top: 25px; }
+    .auth-card { padding: 23px 19px; }
     .search-form button { padding: 0 13px; }
     .filter-panel form { grid-template-columns: 1fr; }
     .filter-submit, .clear-link { grid-column: 1; }

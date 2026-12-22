@@ -6,7 +6,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ## Çalışma kuralları
 
-- Şu an yeni ürün özelliği eklemiyoruz; bu dosya yalnızca sırayı ve kabul koşullarını belirliyor.
+- Her aşamanın kendi kapsamındaki özellikleri, testleri ve dokümanları birlikte tamamlanır; aşağıdaki sıranın dışına taşan geliştirme yapılmaz.
 - Bir özellik, testleri ve ilgili doküman güncellemeleri tamamlanmadan kapatılmış sayılmaz.
 - Her geliştirme dilimi ayrı `feature/...` veya `fix/...` dalında yapılır; dal GitHub'a push edilir ve yeşil CI sonrasında PR ile `main` dalına alınır.
 - Yerelde Docker Compose ve MySQL 8.4 kullanılır. Canlıya alma, kullanıcının klasik PHP/MySQL hosting hizmetinde yalnızca son teslim aşamasında yapılır.
@@ -23,9 +23,9 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Güncel lint, sağlık, veritabanı ve katalog testleri ile GitHub Actions CI geçti.
 - [x] Türkçe seed kodlaması düzeltildi; Türkçe regresyon kontrolleri geçti.
 - [x] Veritabanı sınırı: yalnızca 1 yayımlanmış kavram ve 1 aktif konu var; aktif quiz, kullanıcı, favori ve quiz denemesi yok.
-- [x] Uygulama sınırı: sağlık, katalog ve kavram ayrıntısı var. Yönetim, kayıt/giriş, favoriler ve quiz ekranları henüz yok.
+- [x] Başlangıç denetiminde sağlık/katalog/detay dışında hesap ve yönetim akışları yoktu; aşama 3'te hesap ekranları ve `/admin` rol kapısı eklendi.
 - [x] Güvenlik sınırı (başlangıç denetimi): roller ve maskeli kullanıcı view'ı tanımlıydı; uygulama rolünün şema çapında yetkisi genişti ve maskeli view davranış testi yoktu. Aşama 2'de kapatıldı.
-- [x] Süreç sınırı: üç commit aynı gün `main` üzerinde; feature branch/PR geçmişi henüz yok.
+- [x] Başlangıç denetiminde feature branch/PR geçmişi yoktu; aşama 1-2 ve CI takip değişiklikleri yeşil PR'larla `main` dalına birleştirildi.
 - [x] Teslim sınırı: `SUBMISSION.json` içinde canlı URL, health URL, CI run URL, demo, zaman damgaları ve ekip bilgileri boş.
 
 ## Aşamalar
@@ -50,18 +50,20 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Uygulama root hesabı kullanmıyor; mevcut public-only HTTP yollarında üye/yönetici PHP kontrolü yok. Bu durum mimaride açıkça yazıldı ve PHP kontrollerinin hesap/yönetim aşamalarında ekleneceği belirtildi.
 - [x] App hesabı testleri, rapor rolü/şema envanteri metadata testi ve tüm test adımları GitHub Actions CI iş akışına eklendi.
 
-**Kanıt:** `database_integration_test.php` uygulama rolünün root olmadığını, raw kullanıcı/favori/yanıt tablolarını okuyamadığını, view maskelemesini, rutin ve quiz akışını doğrular. `database_security_metadata_test.sh` MySQL metadata'sında 19 tablo, 8 view, 4 procedure, 2 function, yalnızca 2 rapor okuyucu view izni ve şema çapında grant bulunmadığını doğrular. [main dalındaki GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51109539160) tüm testleri geçti.
+**Kanıt:** `database_integration_test.php` uygulama rolünün root olmadığını, raw kullanıcı/favori/yanıt tablolarını okuyamadığını, view maskelemesini, rutin ve quiz akışını doğrular. Güncel `database_security_metadata_test.sh` 19 tablo, 8 view, 6 procedure, 2 function, yalnızca 2 rapor okuyucu view izni ve şema çapında grant bulunmadığını doğrular. Aşama 3, auth akışları için iki yeni procedure eklemiştir.
 
 **Kabul:** Uygulama root kullanmıyor; etkin izinler gerekli işlemlerle sınırlı; maskelenmiş görünümün davranışı testli.
 
-### 3. Hesap, oturum ve rol akışları
+### 3. Hesap, oturum ve rol akışları — tamamlandı
 
-- [ ] Türkçe kayıt, giriş ve çıkış ekranları/POST işleyicileri ekle.
-- [ ] Parolaları yalnızca `password_hash` ile sakla; kullanıcı adı/e-posta çakışması, yanlış parola ve pasif kullanıcı durumlarını ele al.
-- [ ] Oturum kimliğini girişte yenile; cookie güvenlik ayarlarını ortam koşuluna göre kullan; yazma formlarına CSRF koruması ekle.
-- [ ] Herkese açık kayıtta rol seçimine izin verme; yeni hesap varsayılan olarak normal üye olsun.
-- [ ] İlk yönetici hesabı için repoya sır koymayan, tek seferlik ve yerel çalıştırılan güvenli kurulum yolunu belirle.
-- [ ] Üye/yönetici erişim sınırları, başarısız giriş ve CSRF durumları için testler ekle.
+- [x] Türkçe `GET/POST /auth/register`, `GET/POST /auth/login` ve `POST /auth/logout` akışları eklendi.
+- [x] Parolalar `password_hash` ile saklanır ve `password_verify` ile sınanır; duplicate e-posta, hatalı parola ve devre dışı hesap ele alınır.
+- [x] Kayıt/giriş/çıkışta oturum kimliği yenilenir; cookie `HttpOnly`, `SameSite=Lax`, HTTPS/production'da `Secure`; tüm POST formlarında CSRF token'ı vardır.
+- [x] Kayıt işlemi rol parametresi kabul etmez; `sp_register_member` hesabı daima normal üye olarak oluşturur. Uygulama DB rolünde kullanıcı INSERT/UPDATE izni yoktur.
+- [x] İlk yöneticiyi yalnızca `APP_ENV=local` iken çalışan, Compose `tools` profilindeki `admin-bootstrap` CLI komutuyla oluşturma yolu eklendi. Root parolası yalnızca tek seferlik hizmete verilir.
+- [x] Üye/yönetici erişim kapısı, başarısız giriş, devre dışı hesap, CSRF, duplicate, rol taklidi ve oturum yenileme testleri eklendi.
+
+**Kanıt:** `tests/auth_integration_test.php` hesap akışlarını ve rol kapısını doğrular. `docker compose run --rm --build admin-bootstrap ...` komutu geçici hesapla yerelde çalıştırıldı; `admin` rolü doğrulanıp test hesabı silindi. HTTP kontrolü oturum cookie'sinde `HttpOnly` ve `SameSite=Lax` bulunduğunu doğruladı.
 
 **Kabul:** Üye kaydolup oturum açıp kapatabiliyor; kullanıcı kendini yönetici yapamıyor; yetkisiz yönetici erişimi engelleniyor.
 
