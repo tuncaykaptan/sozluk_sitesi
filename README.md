@@ -9,6 +9,12 @@ Yazılım kavramlarını açıklama, farklı dillerde karşılık ve kullanım �
 - HTML, CSS ve framework kullanmayan JavaScript
 - Yerel çalışma için Docker Compose
 
+## Sözlük ekranları
+
+- `/` ve `/concepts` yayımlanmış kavramları arama, konu, zorluk ve içerik dili filtreleriyle listeler.
+- Arama Türkçe ve İngilizce dahil etkin çevirilerde çalışır. Varsayılan Türkçe katalogta Türkçe karşılığı bulunmayan kavramlar gösterilmez.
+- `/concepts/{slug}` kavramın çevirilerini, konularını ve dil başına kullanım örneklerini gösterir.
+
 ## Yerelde çalıştırma
 
 Docker Desktop'ı açıp proje klasöründe şunları çalıştırın:
@@ -25,4 +31,11 @@ Uygulama `http://localhost:8080` adresinde, MySQL ise yerel makinede `127.0.0.1:
 ```bash
 find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
 php tests/health_test.php
+```
+
+MySQL entegrasyon kontrolleri için Compose servisleri çalışırken:
+
+```bash
+docker compose exec -T web php /var/www/project/tests/database_integration_test.php
+docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 ```

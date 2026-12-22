@@ -90,8 +90,8 @@ Normalizasyon yaklaşımı: dil başına kolon açılmaz; terim, açıklama, ör
 PHP giriş noktası bu işlevleri sağlar; uygulama framework'ü kullanılmaz.
 
 - `GET /health` — Uygulamanın ayakta olduğunu döndürür; parola veya bağlantı sırrı göstermez.
-- `GET /concepts?q=&topic=&difficulty=&language=` — Arama ve filtreli katalog.
-- `GET /concepts/{slug}?language=` — Kavram açıklaması, çeviriler, konular ve örnekler.
+- `GET /`, `GET /concepts?q=&topic=&difficulty=&language=&page=` — Sunucu tarafında oluşturulan katalog ekranı. Arama tüm etkin dil çevirilerini tarar; kartlar seçilen dilde gösterilir ve varsayılan dil Türkçedir. Bir konuya bağlı kavram sonuçta tek kez görünür.
+- `GET /concepts/{slug}` — Yayımlanmış kavramın etkin dillerdeki terim ve açıklamalarını, konu adlarını, kullanım örneklerini ve kullanım notlarını gösterir. Bulunmayan veya yayımlanmamış slug `404` döndürür.
 - `POST /auth/register`, `POST /auth/login`, `POST /auth/logout` — Hesap işlemleri.
 - `POST /favorites/{conceptId}`, `DELETE /favorites/{conceptId}`, `GET /me/favorites` — Üyeye ait favoriler.
 - `GET /quizzes?topic=&difficulty=&language=`, `POST /quizzes/{quizId}/attempts` — Quiz kataloğu ve deneme başlatma.
@@ -120,6 +120,8 @@ Performans için:
 - Terim ve açıklama üzerinde MySQL FULLTEXT indeksi; durum/seviye ve yaygın filtre kombinasyonlarında bileşik B-tree indeksleri kullanılır.
 - FK kolonları, favorilerde `(user_id, created_at)`, denemelerde `(user_id, submitted_at)`, quiz sorularında `(quiz_id, position)` indekslenir.
 - Liste ekranları sayfalı sorgulanır; yalnızca gereken kolonlar seçilir. Sorgular `EXPLAIN` ile incelenir ve gerçekçi seed veriyle doğrulanır.
+
+Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlanmış kayıtları okur. Terim ve açıklama araması `concept_translations` FULLTEXT indeksiyle desteklenir; terim alt-dizesi eşleşmesi de kullanıcı aramasını tamamlar. PDO yerel hazırlanmış ifadeleri kullanır. Katalog 12 kayıtlık sayfalara ayrılır; bağlantılar ve filtreler HTML çıktısında kaçışlanır.
 
 ## Mimari Kararlar (ADR)
 

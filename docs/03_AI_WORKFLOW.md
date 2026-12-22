@@ -7,7 +7,9 @@ OpenAI Codex, depo ve ödev notebook'unu inceleme, gereksinim dokümanlarını y
 - “Notebook hariç proje dosyalarını incele; ilk aşamada yalnızca kurulum için yönlendir.” Sonuç: zorunlu depo yapısı ve notebook maddeleri çıkarıldı; mevcut boş/şablon dosyalar belirlendi.
 - “Yazılım terimleri sözlüğü; arama, diller, favori, quiz ve yönetici alanı; yalın PHP ve MySQL.” Sonuç: ilk PRD taslağı hazırlandı.
 - “Veritabanı dersi için 11 puanlama ölçütü.” Sonuç: varlık, normalizasyon, kısıt, performans, view, prosedür, fonksiyon, yetki/maskeleme ve ön yüz ölçütleri mimariye eşlendi.
+- “Katalog araması ve kavram ayrıntı ekranlarını mevcut MySQL veritabanına bağla; aramayı tüm çevirilerde yap ve Türkçe arayüzü koru.” Sonuç: PDO tabanlı katalog/ayrıntı ekranları, sayfalama, filtreler ve MySQL entegrasyon testleri eklendi.
 
 ## YZ Hataları ve İnsan Müdahalesi
 - İlk yerel HTTP kontrolünde Codex'in oluşturduğu `index.php`, kaynak dosyalarını Docker içindeki dizin konumuna göre bulamadı. HTTP isteği hatayı gösterdi; kaynak dizini için ortam değişkeni eklenip endpoint yeniden kontrol edildi.
 - XAMPP'ta bulunan sunucu MariaDB 10.4.28 çıktı. İlk yerel öneride bu motorun ödevde açıkça sayılan MySQL ile aynı olduğu varsayılmıştı. DB dersi kriterleri ve sürüm kontrolünden sonra, motor belirsizliğini kaldırmak için yerel veritabanı resmi MySQL 8.4 Compose servisine alındı.
+- İlk kavram ayrıntısı testinde MySQL, `DISTINCT` sorgusunda sıralama kolonunun sonuç listesinde bulunmadığını bildirdi. Sıralama seçili alan adlarına taşındı ve entegrasyon testi yeniden geçti.

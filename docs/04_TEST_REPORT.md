@@ -7,13 +7,15 @@ PHP handler'larının birim testleri ve MySQL'e bağlanan işlevler için entegr
 ```bash
 find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
 php tests/health_test.php
-# MySQL entegrasyon testi Compose web servisi içinde çalıştırılır.
+# MySQL entegrasyon testleri Compose web servisi içinde çalıştırılır.
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
+docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 curl --fail --silent --show-error http://localhost:8080/health
+curl --fail --silent --show-error http://localhost:8080/concepts
 ```
 
 ## Test Sonuçları
-PHP 8.2 konteynerinde dört PHP dosyasının sözdizimi kontrolü geçti. Sağlık testi ve MySQL entegrasyon testi geçti; entegrasyon paketi tabloları, view/procedure/function sayılarını, aktif uygulama rolünü, FULLTEXT indeksini, CHECK kısıtını, maskeleme, favori tekrarı ve quiz yanıt/puanlama rutinlerini doğruluyor. Temiz MySQL 8.4.13 konteyneri dört başlangıç SQL dosyasını hatasız uyguladı. `GET /health` HTTP isteği `200` ve `{"status":"ok"}` döndürdü. `docker compose config --quiet` başarılı.
+PHP 8.2 konteynerinde kaynak ve test dosyalarının sözdizimi kontrolü geçti. Sağlık/route testi, mevcut DB entegrasyon testi ve katalog/ayrıntı entegrasyon testi geçti. Yeni test arama dil davranışını, seçili dilde içerik bulunmasını, konu/zorluk filtresini, birden fazla konuya bağlı kavramın tek sonuç olmasını, sayfalamayı, çevirileri, örnekleri, 404 durumunu ve HTML kaçışını doğruluyor. `EXPLAIN` kontrolü terim/açıklama aramasının FULLTEXT indeksini kullandığını doğruluyor. `GET /health` ve katalog HTTP istekleri başarılı.
 
 ## Bilinen Kısıtlar
-Uygulamanın ürün özellikleri henüz tamamlanmadı. Sözlük, hesap, quiz ve yönetici işlevleri eklendikçe davranış testleri genişletilecek.
+Hesap, favori, quiz ve yönetici işlevleri henüz uygulama ekranlarına bağlanmadı; ilgili testler bu özellikler geliştirildikçe genişletilecek.

@@ -25,7 +25,9 @@ jobs:
         run: |
           docker compose exec -T web php /var/www/project/tests/health_test.php
           docker compose exec -T web php /var/www/project/tests/database_integration_test.php
+          docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
           curl --fail --silent --show-error http://localhost:8080/health
+          curl --fail --silent --show-error http://localhost:8080/concepts | grep -q 'KAVRAM KATALOĞU'
 
       - name: Stop services
         if: always()
