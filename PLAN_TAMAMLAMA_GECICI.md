@@ -1,0 +1,143 @@
+# Geçici Proje Tamamlama Planı
+
+Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma listemizdir. Her aşama tamamlandığında kutular ve kanıtlar güncellenecek; kod değişiklikleri test edilip GitHub'a gönderilecek.
+
+> **Son görev:** Proje, teslim dosyaları ve sunum hazırlığı tamamen bitince bu geçici plan dosyasını sil ve silme commit'ini GitHub'a push et. Bu madde tamamlanmadan dosyayı silme.
+
+## Çalışma kuralları
+
+- Şu an yeni ürün özelliği eklemiyoruz; bu dosya yalnızca sırayı ve kabul koşullarını belirliyor.
+- Bir özellik, testleri ve ilgili doküman güncellemeleri tamamlanmadan kapatılmış sayılmaz.
+- Her geliştirme dilimi ayrı `feature/...` veya `fix/...` dalında yapılır; dal GitHub'a push edilir ve yeşil CI sonrasında PR ile `main` dalına alınır.
+- Yerelde Docker Compose ve MySQL 8.4 kullanılır. Canlıya alma, kullanıcının klasik PHP/MySQL hosting hizmetinde yalnızca son teslim aşamasında yapılır.
+- Görsel arayüz cilası işlevsel ekranlar tamamlandıktan sonra yapılır.
+
+## Denetimde doğrulanan mevcut durum
+
+- [x] Public GitHub deposu; çalışma dalı `main`, çalışma ağacı temiz.
+- [x] Kaynaklar `src/`, testler `tests/` altında; `AGENTS.md`, `.env.example`, Dockerfile/Compose ve dört zorunlu doküman mevcut.
+- [x] `.env` Git'e ekli değil ve `.gitignore` tarafından yok sayılıyor.
+- [x] MySQL 8.4 çalışma zamanında 19 tablo, 8 view, 4 stored procedure ve 2 kullanıcı tanımlı fonksiyon doğrulandı.
+- [x] MySQL'de 18 CHECK, 29 FOREIGN KEY, 19 PRIMARY KEY ve 12 UNIQUE kısıtı var.
+- [x] Katalog ve kavram ayrıntısı gerçek MySQL verisine bağlı; `/health`, katalog ve kavram ayrıntısı yerelde çalışıyor.
+- [x] Güncel lint, sağlık, veritabanı ve katalog testleri ile GitHub Actions CI geçti.
+- [x] Türkçe seed kodlaması düzeltildi; Türkçe regresyon kontrolleri geçti.
+- [x] Veritabanı sınırı: yalnızca 1 yayımlanmış kavram ve 1 aktif konu var; aktif quiz, kullanıcı, favori ve quiz denemesi yok.
+- [x] Uygulama sınırı: sağlık, katalog ve kavram ayrıntısı var. Yönetim, kayıt/giriş, favoriler ve quiz ekranları henüz yok.
+- [x] Güvenlik sınırı: roller ve maskeli kullanıcı view'ı tanımlı; uygulama rolünün şema çapında CRUD/EXECUTE yetkileri geniş, maskeli view için ayrı davranış testi yok.
+- [x] Süreç sınırı: üç commit aynı gün `main` üzerinde; feature branch/PR geçmişi henüz yok.
+- [x] Teslim sınırı: `SUBMISSION.json` içinde canlı URL, health URL, CI run URL, demo, zaman damgaları ve ekip bilgileri boş.
+
+## Aşamalar
+
+### 1. Dokümanları gerçek durumla hizalama
+
+- [ ] PRD'de hedef/MVP özellikleri ile gerçekten tamamlanan özellikleri ayır; açık kararları kullanıcının kesinleştirdiği tercihlere göre kapat.
+- [ ] Mimari dokümanında yalnızca çalışan endpoint'leri “mevcut” olarak göster; diğerlerini planlanan olarak açıkça etiketle.
+- [ ] README'ye yerel kurulum, mevcut route'lar ve canlı bağlantı için teslim aşamasında doldurulacak alanı koy.
+- [ ] Test raporunda test kapsamını, CI koşusunu ve kalan kısıtları güncel tut.
+- [ ] Bu aşama doküman değişikliğiyle sınırlı kalır; ürün kodu değişmez.
+
+**Kabul:** PRD, mimari, README ve test raporu mevcut kodla çelişmiyor; notebook'taki zorunlu başlıklar korunuyor.
+
+### 2. Veritabanı yetkileri ve güvenlik temeli
+
+- [ ] Uygulama veritabanı rolünün tablo bazındaki gerçek ihtiyaçlarını belirle; şema çapındaki geniş CRUD/EXECUTE yetkilerini gereken tablo/view/procedure seviyesine daralt.
+- [ ] Rapor okuyucu rolünün maskeli kullanıcı ve gerekli istatistik view'ları dışına çıkmadığını doğrula.
+- [ ] Maskeli view testini ekle: test kullanıcısı için maskeli adres dönmeli; tam e-posta ve parola özeti görünmemeli.
+- [ ] SQL ile uygulama tarafındaki yönetici/üye yetki kontrollerinin birbirini tamamladığını doğrula.
+- [ ] Her yetki değişikliğini uygulama hesabıyla entegrasyon testinde sınayıp CI'a dahil et.
+
+**Kabul:** Uygulama root kullanmıyor; etkin izinler gerekli işlemlerle sınırlı; maskelenmiş görünümün davranışı testli.
+
+### 3. Hesap, oturum ve rol akışları
+
+- [ ] Türkçe kayıt, giriş ve çıkış ekranları/POST işleyicileri ekle.
+- [ ] Parolaları yalnızca `password_hash` ile sakla; kullanıcı adı/e-posta çakışması, yanlış parola ve pasif kullanıcı durumlarını ele al.
+- [ ] Oturum kimliğini girişte yenile; cookie güvenlik ayarlarını ortam koşuluna göre kullan; yazma formlarına CSRF koruması ekle.
+- [ ] Herkese açık kayıtta rol seçimine izin verme; yeni hesap varsayılan olarak normal üye olsun.
+- [ ] İlk yönetici hesabı için repoya sır koymayan, tek seferlik ve yerel çalıştırılan güvenli kurulum yolunu belirle.
+- [ ] Üye/yönetici erişim sınırları, başarısız giriş ve CSRF durumları için testler ekle.
+
+**Kabul:** Üye kaydolup oturum açıp kapatabiliyor; kullanıcı kendini yönetici yapamıyor; yetkisiz yönetici erişimi engelleniyor.
+
+### 4. Favoriler
+
+- [ ] Giriş yapmış kullanıcının kavramı favoriye ekleme/çıkarma akışını oluştur.
+- [ ] Favori liste ekranını ekle; tüm sorguları oturumdaki kullanıcı kimliğiyle sınırla.
+- [ ] Var olan `sp_add_favorite`, `sp_remove_favorite` ve UNIQUE kısıtını uygulama akışlarında kullan.
+- [ ] Tekrar favorileme, başka kullanıcının favorisine erişim ve çıkış yapmış istekler için test ekle.
+
+**Kabul:** Aynı kullanıcı aynı kavramı tek kez favorileyebilir; üye yalnızca kendi listesini görür.
+
+### 5. Quiz çözme ve sonuç geçmişi
+
+- [ ] Quiz kataloğunu aktif quizler, dil ve zorluk bilgileriyle göster.
+- [ ] Quiz başlatma, soru/şık gösterme, cevap kaydetme ve bitirme akışlarını mevcut procedure/view'larla bağla.
+- [ ] Doğru cevap bayrağını cevap gönderilmeden tarayıcıya sızdırma.
+- [ ] Sonuç ekranı ile yalnızca giriş yapan kullanıcının quiz geçmişini ekle.
+- [ ] Quiz sahipliği, geçersiz şık, tekrar cevap, tamamlanmış denemeyi değiştirme ve puan hesaplama durumlarını test et.
+
+**Kabul:** Quiz baştan sona çözülebilir; puan DB rutiniyle hesaplanır; kullanıcı yalnızca kendi geçmişini görür.
+
+### 6. Yönetim paneli
+
+- [ ] Yöneticiye özel panel ana sayfası ve erişim kontrolü ekle.
+- [ ] Kavram, çeviri, dil, kullanım örneği ve konu için listeleme/oluşturma/düzenleme/arşivleme akışlarını ekle.
+- [ ] Kavramın birden fazla konuya bağlanmasını ve her çeviri dilinin ayrı kaydını destekle.
+- [ ] Quiz, soru ve şık oluşturma/düzenleme akışında aktif soru başına tek doğru cevap kuralını işlem bütünlüğü içinde doğrula.
+- [ ] Üye durumunu yönet ve kişisel verileri yalnızca gereken maskeli görünümden göster.
+- [ ] Mevcut dashboard stats view'ını yönetici ekranında kullan.
+- [ ] Yönetici olmayan erişim, doğrulama, duplicate ve silme/arşivleme davranışlarını test et.
+
+**Kabul:** İstenen içerik türleri yönetici tarafından yönetilebilir; yönetici alanı üyelere kapalı; quiz doğru cevapları gizli.
+
+### 7. Yeterli örnek içerik ve ilişkiler
+
+- [ ] Sözlük için Türkçe/İngilizce karşılık, açıklama, örnek ve konu ilişkileri içeren temsilî kavram seti hazırla.
+- [ ] Birden fazla konuya bağlı kavram, çevirisi eksik taslak ve yayımlanmamış kavram durumlarını kapsa.
+- [ ] Uçtan uca demo için soru/şık çevirileriyle en az birkaç aktif quiz ekle.
+- [ ] İçeriklerin tamamında UTF-8 ve seed tekrarlanabilirliğini doğrula.
+
+**Kabul:** Yerel kurulumda boş ekran kalmıyor; katalog, ayrıntı, favori, quiz ve yönetici senaryoları gerçekçi veriyle denenebiliyor.
+
+### 8. Kalite, güvenlik ve ödev kanıtları
+
+- [ ] Saf yardımcı/iş mantığı için birim testlerini, PDO/HTTP akışları için entegrasyon testlerini tamamla.
+- [ ] PHP sözdizimi kontrolünün yanına otomatik kod stili linter'ı ekle ve CI'da çalıştır.
+- [ ] Hata durumlarında kullanıcıya sır göstermeden temel sunucu loglaması ekle.
+- [ ] Constraint, prosedür, view, fonksiyon, masking, rol yetkisi, FULLTEXT/EXPLAIN kanıtlarını test raporunda eşleştir.
+- [ ] CI'ı temiz MySQL hacmiyle çalıştır; tüm testler yeşil olmadan PR birleştirme.
+- [ ] `docs/04_TEST_REPORT.md` dosyasına gerçek komutları ve son CI sonucunu yaz.
+
+**Kabul:** Test, lint ve CI komutları tekrar çalıştırılabilir; rapordaki her iddianın test veya metadata kanıtı var.
+
+### 9. İşlevler bittikten sonra arayüz cilası
+
+- [ ] Font ailesi ve tipografik hiyerarşiyi gözden geçir.
+- [ ] Katalog, ayrıntı, hesap, quiz ve yönetim ekranlarında renk, boşluk ve bileşen tutarlılığını sağla.
+- [ ] Mobil genişlik, klavye ile kullanım, odak görünümü, etiketler ve hata/boş durumlarını kontrol et.
+- [ ] Arayüz değişikliklerinden sonra ekranları tarayıcıda doğrula ve mevcut testleri tekrar çalıştır.
+
+**Kabul:** Tamamlanmış kullanıcı senaryoları masaüstü ve mobil görünümde okunaklı ve kullanılabilir; iş mantığı değişmemiş.
+
+### 10. Son yerel kabul ve canlıya alma
+
+- [ ] Tüm kullanıcı senaryolarını yerel Docker Compose ortamında son kez yürüt.
+- [ ] Hosting PHP sürümü, PDO MySQL, rewrite desteği ve MySQL sürüm uyumunu kontrol et.
+- [ ] Canlı ortam sırlarını hosting panelinde tanımla; `.env` veya parola depoya yükleme.
+- [ ] Şemayı ve örnek/başlangıç verisini hedef MySQL'e kontrollü import et; uygulama dosyalarını paylaşımlı PHP hosting'e yükle.
+- [ ] Canlı URL, `/health`, kayıt/giriş, favori, quiz ve yönetici erişimini dışarıdan doğrula.
+
+**Kabul:** Uygulama localhost dışından çalışıyor; health endpoint cevap veriyor; canlı veri akışları doğrulanmış. Bu aşamaya kadar canlıya alınmaz.
+
+### 11. Teslim ve sunum hazırlığı
+
+- [ ] `SUBMISSION.json` içinde canlı URL, health URL, son yeşil CI URL, demo URL ve zaman damgalarını doldur.
+- [ ] Kullanıcının sağlayacağı ekip/öğrenci/GitHub/rol bilgilerini ekle; bu bilgiler tahmin edilmez.
+- [ ] Notebook gereği `repo_bundle.txt` ve `git_history.txt` üret; teslim ZIP'inde yalnızca istenen üç teslim dosyasını bulundur.
+- [ ] 3–5 dakikalık liste dışı demo kaydında canlı ürün, temel akış/hata senaryosu, yeşil CI ve YZ çalışma sürecini göster.
+- [ ] Kullanıcı için mimari, ERD, endpoint'ler, veri akışı ve DB dersinin 11 ölçütünün projede nerede karşılandığını anlatan çalışma/sunum notu hazırla.
+- [ ] Bütün proje tamamlandıktan sonra bu planı çalışma ağacından sil ve silme commit'ini push et.
+
+**Kabul:** Teslim bağlantıları herkese açık ve çalışır; demo notebook sırasını izler; kullanıcı projeyi ve hocanın ölçütlerinin uygulamasını açıklayabilir; bu dosya silinmiştir.
