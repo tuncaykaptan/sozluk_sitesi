@@ -273,7 +273,7 @@ function app_get_concept_detail(PDO $pdo, string $slug): ?array
          FROM examples example
          JOIN example_translations translation ON translation.example_id = example.example_id
          JOIN languages language ON language.language_id = translation.language_id
-         WHERE example.concept_id = :concept_id AND language.is_enabled = TRUE
+         WHERE example.concept_id = :concept_id AND example.is_active = TRUE AND language.is_enabled = TRUE
          ORDER BY example.display_order, language.language_id'
     );
     $examplesStatement->execute(['concept_id' => $conceptId]);

@@ -16,7 +16,7 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 - Bir yönetici olarak, kavramları, çevirileri, dilleri, örnekleri, konuları, quizleri, üyeleri ve genel istatistikleri yönetmek istiyorum; böylece içeriği ve siteyi güncel tutarım.
 
 ## MVP Kapsamı
-- **Mevcut uygulama durumu:** Bu bölüm ürün hedefini tanımlar. Yayımlanmış kavram kataloğu ve ayrıntı, üyelik, kullanıcıya özel favoriler, quiz çözme ve sonuç geçmişi tamamlandı. Aktif quiz örnek içeriği 7. aşamada eklenecek. Kayıtlar normal üye olur; ilk yönetici yerel, tek kullanımlık kurulum komutuyla belirlenir. Yönetim alanında yalnızca rol kapısı vardır; tam yönetim ekranı sonraki aşamadadır.
+- **Mevcut uygulama durumu:** Yayımlanmış kavram kataloğu ve ayrıntı, üyelik, kullanıcıya özel favoriler, quiz çözme/sonuç geçmişi ve yönetim ekranları uygulanmıştır. Yönetici kavram/çeviri/dil/örnek/konu/test/soru/şık içeriğini ve üye durumunu yönetebilir; dashboard mevcut istatistik view'ını kullanır. Aktif quiz örnek içeriği 7. aşamada eklenecek. İlk yönetici yerel, tek kullanımlık kurulum komutuyla belirlenir.
 - Ziyaretçilerin kavramları arayabilmesi; konu ve zorluk seviyesine göre listeleyebilmesi.
 - Bir kavramın birden fazla konuyla ilişkilendirilebilmesi.
 - Kavram ayrıntısında açıklama, farklı dillerde karşılıklar ve kullanım örneklerinin gösterilmesi.
@@ -35,7 +35,5 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 ## Kararlar ve açık konular
 - **Karar:** Arayüz Türkçe kalır. Katalog araması etkin dillerdeki tüm karşılıkları tarar; varsayılan katalog Türkçe karşılığı olmayan kavramı göstermez. Kullanıcı içerik dilini seçebilir. Kavram ayrıntısı mevcut tüm dil karşılıklarını gösterir.
 - **Karar:** İlk içerik dilleri Türkçe ve İngilizcedir.
-- **Açık konu:** Quizlerde puanlama ve cevap açıklamalarının kullanıcıya gösterilme biçimi.
 - **Karar:** İlk yönetici yerel ve tek kullanımlık Compose CLI komutuyla oluşturulur; hesap önce normal üye olarak kaydolur.
 - **Açık konu:** Parola sıfırlama akışı.
-- **Açık konu:** Yönetici ekranındaki ilk sürüm istatistiklerinin kapsamı.

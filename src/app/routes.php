@@ -7,6 +7,7 @@ require_once __DIR__ . '/concepts.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/favorites.php';
 require_once __DIR__ . '/quizzes.php';
+require_once __DIR__ . '/admin.php';
 
 /** @return array{status: int, content_type: string, body: string, headers?: array<string, string>} */
 function app_response_for_request(
@@ -57,6 +58,18 @@ function app_response_for_request(
 
         if ($method === 'POST' && $path === '/auth/logout') {
             return app_handle_logout($post);
+        }
+
+        if (preg_match('#^/admin(?:/([a-z-]+))?$#', $path, $adminMatches) === 1) {
+            $user = app_current_user();
+            if ($user === null) {
+                return app_redirect('/auth/login');
+            }
+            if ($user['role_code'] !== 'admin') {
+                return app_admin_forbidden();
+            }
+            $pdo ??= app_database_connection();
+            return app_admin_response($pdo, $method, $adminMatches[1] ?? '', $query, $post);
         }
 
         if ($method === 'POST' && preg_match('#^/favorites/([1-9][0-9]{0,18})$#', $path, $matches) === 1) {
@@ -119,29 +132,6 @@ function app_response_for_request(
             }
             $pdo ??= app_database_connection();
             return app_handle_quiz_submit($pdo, $attemptId, $post);
-        }
-
-        if ($method === 'GET' && $path === '/admin') {
-            $user = app_current_user();
-            if ($user === null) {
-                return app_redirect('/auth/login');
-            }
-            if ($user['role_code'] !== 'admin') {
-                return app_render_page(
-                    'Erişim reddedildi',
-                    '<main class="page-shell"><section class="empty-state not-found"><span class="empty-icon" aria-hidden="true">403</span>'
-                        . '<h1>Bu bölüme erişim iznin yok.</h1><p>Yönetim bölümü yalnızca yöneticilere açıktır.</p>'
-                        . '<a class="button-link" href="/concepts">Kataloğa dön</a></section></main>',
-                    403,
-                );
-            }
-
-            return app_render_page(
-                'Yönetim alanı',
-                '<main class="page-shell"><section class="auth-card admin-placeholder"><p class="eyebrow">YÖNETİM</p>'
-                    . '<h1>Yönetici erişimi doğrulandı.</h1><p class="auth-intro">İçerik yönetim ekranları sonraki aşamada eklenecek.</p>'
-                    . '<a class="button-link" href="/concepts">Sözlüğe dön</a></section></main>',
-            );
         }
 
         if ($method !== 'GET') {

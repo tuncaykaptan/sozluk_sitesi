@@ -28,6 +28,7 @@ jobs:
           docker compose exec -T web php /var/www/project/tests/auth_integration_test.php
           docker compose exec -T web php /var/www/project/tests/favorites_integration_test.php
           docker compose exec -T web php /var/www/project/tests/quiz_integration_test.php
+          docker compose exec -T web php /var/www/project/tests/admin_integration_test.php
           docker compose exec -T web php /var/www/project/tests/database_integration_test.php
           docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
           docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh
