@@ -22,7 +22,7 @@ try {
         $result['quizzes'],
         $result['questions'],
     ));
-} catch (JsonException|InvalidArgumentException|RuntimeException $error) {
+} catch (JsonException | InvalidArgumentException | RuntimeException $error) {
     fwrite(STDERR, 'İçe aktarma durduruldu: ' . $error->getMessage() . "\n");
     exit(1);
 } catch (Throwable) {

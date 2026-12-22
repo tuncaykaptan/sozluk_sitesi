@@ -215,7 +215,8 @@ function app_response_for_request(
         if (preg_match('#^/concepts/([^/]+)$#', $path, $matches) === 1) {
             return app_render_concept_detail($pdo, rawurldecode($matches[1]));
         }
-    } catch (Throwable) {
+    } catch (Throwable $error) {
+        app_log_internal_failure($method, $path, $error);
         return app_render_page(
             'İşlem tamamlanamadı',
             '<main class="page-shell"><section class="empty-state"><span class="empty-icon" aria-hidden="true">!</span>'
@@ -231,6 +232,21 @@ function app_response_for_request(
             . '<a class="button-link" href="/concepts">Kataloğa dön</a></section></main>',
         404,
     );
+}
+
+function app_log_internal_failure(string $method, string $path, Throwable $error): void
+{
+    $segments = explode('/', trim($path, '/'));
+    $route = $path === '/' ? '/' : '/' . (string) ($segments[0] ?? 'unknown');
+    $route = preg_replace('/[^a-z0-9_\/-]/i', '?', substr($route, 0, 40)) ?: '/unknown';
+    $safeMethod = strtoupper(preg_replace('/[^a-z]/i', '?', substr($method, 0, 12)) ?: 'UNKNOWN');
+
+    error_log(sprintf(
+        '[sozluk] Request failed method=%s route=%s error=%s',
+        $safeMethod,
+        $route,
+        get_class($error),
+    ));
 }
 
 /** Kept as a small compatibility helper for the original health test. */

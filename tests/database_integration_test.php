@@ -53,14 +53,16 @@ if (str_starts_with(strtolower($databaseIdentity), 'root@')) {
     throw new RuntimeException('The application integration test must not connect as the MySQL root user.');
 }
 
-foreach ([
+foreach (
+    [
     'SELECT email FROM users LIMIT 0' => 'Raw account email must not be readable by the application role.',
     'SELECT password_hash FROM users LIMIT 0' => 'Password hashes must not be readable by the application role.',
     'SELECT email FROM vw_users_masked LIMIT 0' => 'The masked-user view must not expose the raw email column.',
     'SELECT password_hash FROM vw_users_masked LIMIT 0' => 'The masked-user view must not expose password hashes.',
     'SELECT 1 FROM favorites LIMIT 0' => 'Favorite records must be read through the scoped view.',
     'SELECT 1 FROM attempt_answers LIMIT 0' => 'Quiz answers must be accessed through routines and approved views.',
-] as $restrictedSql => $failureMessage) {
+    ] as $restrictedSql => $failureMessage
+) {
     try {
         $pdo->query($restrictedSql);
     } catch (PDOException) {
