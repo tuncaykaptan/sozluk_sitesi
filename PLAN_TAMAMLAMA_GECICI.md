@@ -24,29 +24,33 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - [x] Türkçe seed kodlaması düzeltildi; Türkçe regresyon kontrolleri geçti.
 - [x] Veritabanı sınırı: yalnızca 1 yayımlanmış kavram ve 1 aktif konu var; aktif quiz, kullanıcı, favori ve quiz denemesi yok.
 - [x] Uygulama sınırı: sağlık, katalog ve kavram ayrıntısı var. Yönetim, kayıt/giriş, favoriler ve quiz ekranları henüz yok.
-- [x] Güvenlik sınırı: roller ve maskeli kullanıcı view'ı tanımlı; uygulama rolünün şema çapında CRUD/EXECUTE yetkileri geniş, maskeli view için ayrı davranış testi yok.
+- [x] Güvenlik sınırı (başlangıç denetimi): roller ve maskeli kullanıcı view'ı tanımlıydı; uygulama rolünün şema çapında yetkisi genişti ve maskeli view davranış testi yoktu. Aşama 2'de kapatıldı.
 - [x] Süreç sınırı: üç commit aynı gün `main` üzerinde; feature branch/PR geçmişi henüz yok.
 - [x] Teslim sınırı: `SUBMISSION.json` içinde canlı URL, health URL, CI run URL, demo, zaman damgaları ve ekip bilgileri boş.
 
 ## Aşamalar
 
-### 1. Dokümanları gerçek durumla hizalama
+### 1. Dokümanları gerçek durumla hizalama — tamamlandı
 
-- [ ] PRD'de hedef/MVP özellikleri ile gerçekten tamamlanan özellikleri ayır; açık kararları kullanıcının kesinleştirdiği tercihlere göre kapat.
-- [ ] Mimari dokümanında yalnızca çalışan endpoint'leri “mevcut” olarak göster; diğerlerini planlanan olarak açıkça etiketle.
-- [ ] README'ye yerel kurulum, mevcut route'lar ve canlı bağlantı için teslim aşamasında doldurulacak alanı koy.
-- [ ] Test raporunda test kapsamını, CI koşusunu ve kalan kısıtları güncel tut.
-- [ ] Bu aşama doküman değişikliğiyle sınırlı kalır; ürün kodu değişmez.
+- [x] PRD'de hedef/MVP özellikleri ile gerçekten tamamlanan özellikleri ayır; Türkçe arayüz, arama dili ve varsayılan katalog kararlarını kapat.
+- [x] Mimari dokümanında çalışan endpoint'leri mevcut, hesap/favori/quiz/yönetim yollarını planlanan olarak işaretle.
+- [x] README'ye yerel kurulum, mevcut route'lar ve canlıya alınmadığını belirten teslim alanını koy.
+- [x] Test raporunda mevcut test kapsamını, komutları ve eksik PHP kullanıcı yetkilendirmesini açıkla.
+- [x] Ürün kodu değişmedi; bu aşamada yalnızca dokümanlar düzenlendi.
+
+**Kanıt:** `docs/01_PRD.md`, `docs/02_ARCHITECTURE.md`, `README.md` ve `docs/04_TEST_REPORT.md` mevcut route ve özellik durumunu aynı biçimde anlatır. Lint/test ve HTTP sonuçları test raporunda; [GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51107458043) başarılı.
 
 **Kabul:** PRD, mimari, README ve test raporu mevcut kodla çelişmiyor; notebook'taki zorunlu başlıklar korunuyor.
 
-### 2. Veritabanı yetkileri ve güvenlik temeli
+### 2. Veritabanı yetkileri ve güvenlik temeli — tamamlandı
 
-- [ ] Uygulama veritabanı rolünün tablo bazındaki gerçek ihtiyaçlarını belirle; şema çapındaki geniş CRUD/EXECUTE yetkilerini gereken tablo/view/procedure seviyesine daralt.
-- [ ] Rapor okuyucu rolünün maskeli kullanıcı ve gerekli istatistik view'ları dışına çıkmadığını doğrula.
-- [ ] Maskeli view testini ekle: test kullanıcısı için maskeli adres dönmeli; tam e-posta ve parola özeti görünmemeli.
-- [ ] SQL ile uygulama tarafındaki yönetici/üye yetki kontrollerinin birbirini tamamladığını doğrula.
-- [ ] Her yetki değişikliğini uygulama hesabıyla entegrasyon testinde sınayıp CI'a dahil et.
+- [x] Şema çapındaki izinleri kaldır; uygulama rolüne açık tablo/view/rutin izinleri ver ve kullanıcı tablosunda yalnızca `user_id` okuma izni tanımla.
+- [x] Rapor okuyucu rolünü yalnızca `vw_users_masked` ve `vw_admin_dashboard_stats` view'larına sınırla; root metadata testi bu allowlist'i doğrular.
+- [x] Test kullanıcısında maskeli e-posta değerini doğrula; ham e-posta/parola özeti kolonlarının view'da bulunmadığını ve temel kullanıcı verisinin app hesabına kapalı olduğunu test et.
+- [x] Uygulama root hesabı kullanmıyor; mevcut public-only HTTP yollarında üye/yönetici PHP kontrolü yok. Bu durum mimaride açıkça yazıldı ve PHP kontrollerinin hesap/yönetim aşamalarında ekleneceği belirtildi.
+- [x] App hesabı testleri, rapor rolü/şema envanteri metadata testi ve tüm test adımları GitHub Actions CI iş akışına eklendi.
+
+**Kanıt:** `database_integration_test.php` uygulama rolünün root olmadığını, raw kullanıcı/favori/yanıt tablolarını okuyamadığını, view maskelemesini, rutin ve quiz akışını doğrular. `database_security_metadata_test.sh` MySQL metadata'sında 19 tablo, 8 view, 4 procedure, 2 function, yalnızca 2 rapor okuyucu view izni ve şema çapında grant bulunmadığını doğrular. [GitHub Actions CI](https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51107458043) tüm testleri geçti.
 
 **Kabul:** Uygulama root kullanmıyor; etkin izinler gerekli işlemlerle sınırlı; maskelenmiş görünümün davranışı testli.
 
