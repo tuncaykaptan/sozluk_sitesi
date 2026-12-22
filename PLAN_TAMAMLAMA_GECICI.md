@@ -9,6 +9,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 - Her aşamanın kendi kapsamındaki özellikleri, testleri ve dokümanları birlikte tamamlanır; aşağıdaki sıranın dışına taşan geliştirme yapılmaz.
 - Bir özellik, testleri ve ilgili doküman güncellemeleri tamamlanmadan kapatılmış sayılmaz.
 - Her geliştirme dilimi ayrı `feature/...` veya `fix/...` dalında yapılır; dal GitHub'a push edilir ve yeşil CI sonrasında PR ile `main` dalına alınır.
+- Verimli çalışma: ilgili yerel kontrolleri bir kez çalıştır, aşamanın değişikliklerini tek PR'da topla, PR CI yeşil olunca birleştir; belgeye CI bağlantısı eklemek için yeni CI/commit üretme ve merge sonrası CI'ı ayrıca bekleme.
 - Yerelde Docker Compose ve MySQL 8.4 kullanılır. Canlıya alma, kullanıcının klasik PHP/MySQL hosting hizmetinde yalnızca son teslim aşamasında yapılır.
 - Görsel arayüz cilası işlevsel ekranlar tamamlandıktan sonra yapılır.
 
