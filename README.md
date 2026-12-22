@@ -42,6 +42,7 @@ php tests/health_test.php
 MySQL entegrasyon kontrolleri için Compose servisleri çalışırken:
 
 ```bash
+docker compose exec -T web php /var/www/project/tests/wait_for_database.php
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
 docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh
