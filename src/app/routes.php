@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/concepts.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/favorites.php';
 
 /** @return array{status: int, content_type: string, body: string, headers?: array<string, string>} */
 function app_response_for_request(
@@ -55,6 +56,32 @@ function app_response_for_request(
 
         if ($method === 'POST' && $path === '/auth/logout') {
             return app_handle_logout($post);
+        }
+
+        if ($method === 'POST' && preg_match('#^/favorites/([1-9][0-9]{0,18})$#', $path, $matches) === 1) {
+            if (app_current_user() === null) {
+                return app_redirect('/auth/login');
+            }
+            $conceptId = filter_var($matches[1], FILTER_VALIDATE_INT);
+            if ($conceptId === false || $conceptId < 1) {
+                return app_render_page(
+                    'Kavram bulunamadı',
+                    '<main class="page-shell"><section class="empty-state not-found"><h1>Bu kavram bulunamadı.</h1>'
+                        . '<a class="button-link" href="/concepts">Kataloğa dön</a></section></main>',
+                    404,
+                );
+            }
+            $pdo ??= app_database_connection();
+            return app_handle_favorite_action($pdo, $conceptId, $post);
+        }
+
+        if ($method === 'GET' && $path === '/me/favorites') {
+            $user = app_current_user();
+            if ($user === null) {
+                return app_redirect('/auth/login');
+            }
+            $pdo ??= app_database_connection();
+            return app_render_favorites($pdo, $user['user_id'], $query);
         }
 
         if ($method === 'GET' && $path === '/admin') {

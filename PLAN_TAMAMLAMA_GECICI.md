@@ -70,10 +70,12 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ### 4. Favoriler
 
-- [ ] Giriş yapmış kullanıcının kavramı favoriye ekleme/çıkarma akışını oluştur.
-- [ ] Favori liste ekranını ekle; tüm sorguları oturumdaki kullanıcı kimliğiyle sınırla.
-- [ ] Var olan `sp_add_favorite`, `sp_remove_favorite` ve UNIQUE kısıtını uygulama akışlarında kullan.
-- [ ] Tekrar favorileme, başka kullanıcının favorisine erişim ve çıkış yapmış istekler için test ekle.
+- [x] Giriş yapmış kullanıcıya katalog ve kavram ayrıntısından favori ekleme/çıkarma formu ekle.
+- [x] `/me/favorites` liste ekranını ekle; tüm sorguları oturumdaki kullanıcı kimliğiyle sınırla.
+- [x] Var olan `sp_add_favorite`, `sp_remove_favorite`, `vw_favorite_concepts` ve UNIQUE kısıtını uygulama akışlarında kullan.
+- [x] Tekrar favorileme, başka kullanıcının favorisine erişim, CSRF ve çıkış yapmış istekler için test ekle.
+
+**Kanıt:** `tests/favorites_integration_test.php` form ve route akışını, kullanıcı izolasyonunu, tekil favori kuralını, kaldırmayı, CSRF'yi ve misafir yönlendirmesini doğrular. Favori verisi yeni tablo veya şema değişikliği gerektirmeden mevcut view ve prosedürlerle işlenir.
 
 **Kabul:** Aynı kullanıcı aynı kavramı tek kez favorileyebilir; üye yalnızca kendi listesini görür.
 

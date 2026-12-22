@@ -330,6 +330,8 @@ function app_render_catalog(PDO $pdo, array $query): array
 {
     $result = app_get_catalog($pdo, $query);
     $filters = $result['filters'];
+    $user = app_current_user();
+    $favoriteIds = $user === null ? [] : app_get_user_favorite_ids($pdo, $user['user_id']);
     $content = '<main class="page-shell">'
         . '<section class="hero"><p class="eyebrow">SÖZLÜK · ÖĞREN · PEKİŞTİR</p>'
         . '<h1>Yazılım terimlerini <span>anlayarak öğren.</span></h1>'
@@ -394,6 +396,14 @@ function app_render_catalog(PDO $pdo, array $query): array
                 }
                 $content .= '</div>';
             }
+            if ($user !== null) {
+                $isFavorite = in_array($concept['concept_id'], $favoriteIds, true);
+                $content .= app_render_favorite_form(
+                    $concept['concept_id'],
+                    $isFavorite ? 'remove' : 'add',
+                    $isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+                );
+            }
             $content .= '<a class="card-link" href="/concepts/' . rawurlencode($concept['slug']) . '">Kavramı incele <span aria-hidden="true">→</span></a></article>';
         }
         $content .= '</div>';
@@ -433,11 +443,23 @@ function app_render_concept_detail(PDO $pdo, string $slug): array
         );
     }
 
+    $user = app_current_user();
+    $isFavorite = $user !== null
+        && in_array($concept['id'], app_get_user_favorite_ids($pdo, $user['user_id']), true);
+
     $content = '<main class="page-shell detail-shell"><a class="back-link" href="/concepts"><span aria-hidden="true">←</span> Kataloğa dön</a>'
         . '<section class="detail-hero"><div><p class="eyebrow">KAVRAM AYRINTISI</p><h1>'
         . app_html_escape($concept['translations'][0]['term']) . '</h1><span class="level level-'
         . $concept['difficulty'] . '">' . app_html_escape(app_difficulty_label($concept['difficulty'])) . '</span></div>'
         . '<div class="detail-symbol" aria-hidden="true">&lt;/&gt;</div></section>';
+
+    if ($user !== null) {
+        $content .= '<div class="detail-favorite">' . app_render_favorite_form(
+            $concept['id'],
+            $isFavorite ? 'remove' : 'add',
+            $isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+        ) . '</div>';
+    }
 
     if ($concept['topics'] !== []) {
         $content .= '<section class="detail-section topic-section"><div class="section-heading"><span class="section-kicker">01</span>'
