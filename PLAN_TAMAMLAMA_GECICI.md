@@ -107,12 +107,14 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 ### 7. Yeterli örnek içerik ve ilişkiler
 
-- [ ] Sözlük için Türkçe/İngilizce karşılık, açıklama, örnek ve konu ilişkileri içeren temsilî kavram seti hazırla.
-- [ ] Birden fazla konuya bağlı kavram, çevirisi eksik taslak ve yayımlanmamış kavram durumlarını kapsa.
-- [ ] Uçtan uca demo için soru/şık çevirileriyle en az birkaç aktif quiz ekle.
-- [ ] İçeriklerin tamamında UTF-8 ve seed tekrarlanabilirliğini doğrula.
+- [x] Sözlük için Türkçe/İngilizce karşılık, açıklama, örnek ve konu ilişkileri içeren temsilî kavram seti hazırla.
+- [x] Birden fazla konuya bağlı kavram, çevirisi eksik taslak ve yayımlanmamış kavram durumlarını kapsa.
+- [x] Uçtan uca demo için soru/şık çevirileriyle en az birkaç aktif quiz ekle.
+- [x] İçeriklerin tamamında UTF-8 ve seed tekrarlanabilirliğini doğrula.
 
-**Kabul:** Yerel kurulumda boş ekran kalmıyor; katalog, ayrıntı, favori, quiz ve yönetici senaryoları gerçekçi veriyle denenebiliyor.
+**Kanıt:** `src/database/seeds/mvp_content.json` içinde 3 konu, 5 iki dilli yayımlanmış ve 2 çevirisi eksik taslak kavram, ayrıca 2 quiz ve toplam 8 tam çevrilmiş soru bulunur. `src/bin/import_mvp_content.php` bunu transaction içinde tekrar çalıştırılabilir biçimde içe alır; `tests/mvp_seed_import_test.php` tekrarlı importu, taslakların görünmemesini, kullanım örneklerini, UTF-8 Türkçe değerleri ve quiz dil/tek doğru cevap koşullarını test eder. Tek komut: `docker compose exec -T web php /var/www/project/src/bin/import_mvp_content.php`.
+
+**Kabul:** Yerel kurulumda katalog, ayrıntı, favori, quiz ve yönetici akışları gerçekçi MVP verisiyle denenebiliyor.
 
 ### 8. Kalite, güvenlik ve ödev kanıtları
 

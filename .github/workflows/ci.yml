@@ -31,6 +31,7 @@ jobs:
           docker compose exec -T web php /var/www/project/tests/admin_integration_test.php
           docker compose exec -T web php /var/www/project/tests/database_integration_test.php
           docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
+          docker compose exec -T web php /var/www/project/tests/mvp_seed_import_test.php
           docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh
           curl --fail --silent --show-error http://localhost:8080/health
           curl --fail --silent --show-error http://localhost:8080/concepts | grep -q 'KAVRAM KATALOĞU'

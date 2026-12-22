@@ -1,0 +1,646 @@
+{
+  "topics": [
+    {
+      "slug": "programming-basics",
+      "translations": {
+        "tr": {
+          "name": "Programlamanın Temelleri",
+          "description": "Programlama dillerinin temel yapılarını, değişkenleri, fonksiyonları ve algoritmik düşünmeyi kapsar."
+        },
+        "en": {
+          "name": "Programming Basics",
+          "description": "Covers fundamental programming structures, variables, functions, and algorithmic thinking."
+        }
+      }
+    },
+    {
+      "slug": "software-development-process",
+      "translations": {
+        "tr": {
+          "name": "Yazılım Geliştirme Süreci",
+          "description": "Yazılım geliştirme sırasında kullanılan hata ayıklama, test etme ve iyileştirme yöntemlerini ele alır."
+        },
+        "en": {
+          "name": "Software Development Process",
+          "description": "Explores debugging, testing, and improvement techniques used during software development."
+        }
+      }
+    },
+    {
+      "slug": "software-architecture",
+      "translations": {
+        "tr": {
+          "name": "Yazılım Mimarisi",
+          "description": "Yazılım bileşenlerinin nasıl düzenlendiğini, iletişim kurduğunu ve birlikte çalıştığını inceler."
+        },
+        "en": {
+          "name": "Software Architecture",
+          "description": "Examines how software components are organized, communicate, and work together."
+        }
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "algorithm",
+      "difficulty": 1,
+      "status": "published",
+      "topic_slugs": [
+        "software-fundamentals",
+        "programming-basics"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Algoritma",
+          "definition": "Bir problemi çözmek veya belirli bir görevi gerçekleştirmek için izlenen sonlu ve sıralı adımlar bütünüdür."
+        },
+        "en": {
+          "term": "Algorithm",
+          "definition": "A finite and ordered sequence of steps used to solve a problem or perform a specific task."
+        }
+      },
+      "examples": [
+        {
+          "translations": {
+            "tr": {
+              "text": "Bir sayının çift olup olmadığını belirlemek için önce sayıyı ikiye böler, ardından kalanın sıfır olup olmadığını kontrol ederiz.",
+              "usage_note": "Belirli bir problemi çözmek için sıralı adımlar kullanılır."
+            },
+            "en": {
+              "text": "To determine whether a number is even, we divide it by two and then check whether the remainder is zero.",
+              "usage_note": "Ordered steps are used to solve a specific problem."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "variable",
+      "difficulty": 1,
+      "status": "published",
+      "topic_slugs": [
+        "software-fundamentals",
+        "programming-basics"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Değişken",
+          "definition": "Program çalışırken değer saklamak ve bu değere bir isim üzerinden erişmek için kullanılan yapıdır."
+        },
+        "en": {
+          "term": "Variable",
+          "definition": "A named storage location used to hold and access a value while a program runs."
+        }
+      },
+      "examples": [
+        {
+          "translations": {
+            "tr": {
+              "text": "Kullanıcının yaşını saklamak için Python'da yas = 20 şeklinde bir değişken tanımlayabiliriz.",
+              "usage_note": "Değişken, saklanan değere isim üzerinden erişmemizi sağlar."
+            },
+            "en": {
+              "text": "We can define a variable as age = 20 in Python to store the user's age.",
+              "usage_note": "A variable allows us to access a stored value by its name."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "function",
+      "difficulty": 2,
+      "status": "published",
+      "topic_slugs": [
+        "software-fundamentals",
+        "programming-basics"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Fonksiyon",
+          "definition": "Belirli bir görevi gerçekleştiren ve gerektiğinde parametre alıp sonuç döndürebilen, yeniden kullanılabilir kod bloğudur."
+        },
+        "en": {
+          "term": "Function",
+          "definition": "A reusable block of code that performs a specific task and can accept parameters and return a result."
+        }
+      },
+      "examples": [
+        {
+          "translations": {
+            "tr": {
+              "text": "Bir e-ticaret uygulamasında calculateTotal() fonksiyonu, sepetteki ürünlerin toplam fiyatını hesaplamak için kullanılabilir.",
+              "usage_note": "Aynı işlem farklı yerlerde tekrar kullanılabilir."
+            },
+            "en": {
+              "text": "In an e-commerce application, the calculateTotal() function can calculate the total price of the products in a shopping cart.",
+              "usage_note": "The same operation can be reused in different parts of the application."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "debugging",
+      "difficulty": 2,
+      "status": "published",
+      "topic_slugs": [
+        "software-fundamentals",
+        "software-development-process"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Hata Ayıklama",
+          "definition": "Bir yazılımdaki hataların nedenlerini bulmak, incelemek ve düzeltmek için gerçekleştirilen süreçtir."
+        },
+        "en": {
+          "term": "Debugging",
+          "definition": "The process of identifying, investigating, and fixing errors in software."
+        }
+      },
+      "examples": [
+        {
+          "translations": {
+            "tr": {
+              "text": "Bir uygulama beklenmeyen bir sonuç ürettiğinde geliştirici, hata ayıklama araçlarıyla kodun hangi bölümünde sorun oluştuğunu araştırır.",
+              "usage_note": "Hata ayıklama, hatanın kaynağını belirlemeye yardımcı olur."
+            },
+            "en": {
+              "text": "When an application produces an unexpected result, a developer uses debugging tools to investigate which part of the code is causing the problem.",
+              "usage_note": "Debugging helps identify the source of an error."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "api",
+      "difficulty": 3,
+      "status": "published",
+      "topic_slugs": [
+        "software-fundamentals",
+        "software-architecture"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Uygulama Programlama Arayüzü",
+          "definition": "Farklı yazılım bileşenlerinin belirli kurallar ve tanımlı işlemler üzerinden birbirleriyle iletişim kurmasını sağlayan arayüzdür."
+        },
+        "en": {
+          "term": "Application Programming Interface",
+          "definition": "An interface that allows different software components to communicate through defined rules and operations."
+        }
+      },
+      "examples": [
+        {
+          "translations": {
+            "tr": {
+              "text": "Bir hava durumu uygulaması, güncel sıcaklık bilgilerini almak için bir hava durumu servisinin API'sine HTTP isteği gönderebilir.",
+              "usage_note": "API, farklı yazılım sistemlerinin veri alışverişi yapmasını sağlar."
+            },
+            "en": {
+              "text": "A weather application can send an HTTP request to a weather service's API to retrieve current temperature data.",
+              "usage_note": "An API enables different software systems to exchange data."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "recursion",
+      "difficulty": 3,
+      "status": "draft",
+      "topic_slugs": [
+        "software-fundamentals",
+        "programming-basics"
+      ],
+      "translations": {
+        "tr": {
+          "term": "Özyineleme",
+          "definition": "Bir fonksiyonun bir problemi çözmek için doğrudan veya dolaylı olarak kendisini çağırmasıdır."
+        }
+      },
+      "examples": []
+    },
+    {
+      "slug": "dependency-injection",
+      "difficulty": 3,
+      "status": "draft",
+      "topic_slugs": [
+        "software-fundamentals",
+        "software-architecture"
+      ],
+      "translations": {
+        "en": {
+          "term": "Dependency Injection",
+          "definition": "A design technique in which an object receives the dependencies it needs from an external source instead of creating them itself."
+        }
+      },
+      "examples": []
+    }
+  ],
+  "quizzes": [
+    {
+      "slug": "programming-fundamentals-quiz",
+      "difficulty": 1,
+      "active": true,
+      "translations": {
+        "tr": {
+          "title": "Programlama Temelleri Testi",
+          "description": "Algoritma, değişken ve fonksiyon kavramlarına ilişkin temel bilgilerinizi ölçün."
+        },
+        "en": {
+          "title": "Programming Fundamentals Quiz",
+          "description": "Test your basic knowledge of algorithms, variables, and functions."
+        }
+      },
+      "questions": [
+        {
+          "position": 1,
+          "points": 1,
+          "concept_slug": "algorithm",
+          "correct_position": 3,
+          "translations": {
+            "tr": {
+              "prompt": "Bir algoritmanın temel amacı nedir?",
+              "explanation": "Algoritma, bir problemi çözmek veya görevi gerçekleştirmek için izlenecek sıralı adımları tanımlar."
+            },
+            "en": {
+              "prompt": "What is the primary purpose of an algorithm?",
+              "explanation": "An algorithm defines the ordered steps needed to solve a problem or perform a task."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Programın görsel tasarımını oluşturmak",
+                "en": "To create the visual design of a program"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Bilgisayarın donanımını yönetmek",
+                "en": "To manage computer hardware"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Bir problemi çözmek için sıralı adımlar belirlemek",
+                "en": "To define ordered steps for solving a problem"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Programın kaynak kodunu otomatik olarak şifrelemek",
+                "en": "To automatically encrypt a program's source code"
+              }
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "points": 1,
+          "concept_slug": "variable",
+          "correct_position": 1,
+          "translations": {
+            "tr": {
+              "prompt": "Bir programda kullanıcının yaşını saklamak için hangi yapı kullanılır?",
+              "explanation": "Değişkenler, program içerisinde değerlere isim vererek saklanmasını ve kullanılmasını sağlar."
+            },
+            "en": {
+              "prompt": "Which programming structure is used to store a user's age?",
+              "explanation": "Variables allow values to be stored and accessed by name within a program."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Değişken",
+                "en": "Variable"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Algoritma",
+                "en": "Algorithm"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Döngü",
+                "en": "Loop"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Derleyici",
+                "en": "Compiler"
+              }
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "points": 1,
+          "concept_slug": "function",
+          "correct_position": 4,
+          "translations": {
+            "tr": {
+              "prompt": "Bir kod bloğunu farklı yerlerde tekrar kullanmak için hangi yapı tercih edilir?",
+              "explanation": "Fonksiyonlar, belirli işlemleri yeniden kullanılabilir kod blokları hâlinde düzenlemeyi sağlar."
+            },
+            "en": {
+              "prompt": "Which structure is preferred for reusing a block of code in different places?",
+              "explanation": "Functions organize specific operations into reusable blocks of code."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Sabit",
+                "en": "Constant"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Yorum satırı",
+                "en": "Comment"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Değişken",
+                "en": "Variable"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Fonksiyon",
+                "en": "Function"
+              }
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "points": 1,
+          "concept_slug": "algorithm",
+          "correct_position": 2,
+          "translations": {
+            "tr": {
+              "prompt": "Bir algoritmanın sonlu olması ne anlama gelir?",
+              "explanation": "Sonlu bir algoritma, belirli sayıda adımın ardından tamamlanır ve sonsuza kadar devam etmez."
+            },
+            "en": {
+              "prompt": "What does it mean for an algorithm to be finite?",
+              "explanation": "A finite algorithm completes after a limited number of steps rather than continuing indefinitely."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Yalnızca bir programlama dilinde yazılması",
+                "en": "Being written in only one programming language"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Belirli sayıda adım sonunda tamamlanması",
+                "en": "Finishing after a limited number of steps"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Her adımda kullanıcıdan veri istemesi",
+                "en": "Requesting input from the user at every step"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Yalnızca matematiksel işlemler içermesi",
+                "en": "Containing only mathematical operations"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "software-development-quiz",
+      "difficulty": 2,
+      "active": true,
+      "translations": {
+        "tr": {
+          "title": "Yazılım Geliştirme ve Sistemler Testi",
+          "description": "Hata ayıklama, API ve programlama yapıları hakkındaki bilgilerinizi değerlendirin."
+        },
+        "en": {
+          "title": "Software Development and Systems Quiz",
+          "description": "Evaluate your knowledge of debugging, APIs, and programming structures."
+        }
+      },
+      "questions": [
+        {
+          "position": 1,
+          "points": 1,
+          "concept_slug": "debugging",
+          "correct_position": 2,
+          "translations": {
+            "tr": {
+              "prompt": "Bir program beklenmeyen sonuçlar ürettiğinde hatanın kaynağını bulmak için hangi süreç uygulanır?",
+              "explanation": "Hata ayıklama, yazılımdaki hataların kaynağını araştırmak ve bunları düzeltmek için kullanılır."
+            },
+            "en": {
+              "prompt": "Which process is used to find the source of an error when a program produces unexpected results?",
+              "explanation": "Debugging is used to investigate the source of software errors and fix them."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Derleme",
+                "en": "Compilation"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Hata ayıklama",
+                "en": "Debugging"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Sürüm kontrolü",
+                "en": "Version control"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Veri sıkıştırma",
+                "en": "Data compression"
+              }
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "points": 1,
+          "concept_slug": "api",
+          "correct_position": 3,
+          "translations": {
+            "tr": {
+              "prompt": "Bir mobil uygulamanın başka bir sunucudan hava durumu verisi almasını sağlayan arayüz genellikle hangisidir?",
+              "explanation": "API, farklı yazılım sistemlerinin tanımlı kurallar üzerinden iletişim kurmasına ve veri alışverişi yapmasına imkân verir."
+            },
+            "en": {
+              "prompt": "Which interface typically allows a mobile application to retrieve weather data from another server?",
+              "explanation": "An API enables different software systems to communicate and exchange data through defined rules."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Değişken",
+                "en": "Variable"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Fonksiyon parametresi",
+                "en": "Function parameter"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "API",
+                "en": "API"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Yorum satırı",
+                "en": "Comment"
+              }
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "points": 1,
+          "concept_slug": "function",
+          "correct_position": 1,
+          "translations": {
+            "tr": {
+              "prompt": "Bir fonksiyonun parametre alması ne anlama gelir?",
+              "explanation": "Parametreler, fonksiyonun çağrılması sırasında kendisine aktarılabilecek değerleri temsil eder."
+            },
+            "en": {
+              "prompt": "What does it mean for a function to accept parameters?",
+              "explanation": "Parameters represent values that can be passed to a function when it is called."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Fonksiyonun dışarıdan değer alabilmesi",
+                "en": "The function can receive values from outside"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Fonksiyonun yalnızca bir kez çalışabilmesi",
+                "en": "The function can execute only once"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Fonksiyonun otomatik olarak silinmesi",
+                "en": "The function is automatically deleted"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Fonksiyonun değişken tanımlayamaması",
+                "en": "The function cannot declare variables"
+              }
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "points": 1,
+          "concept_slug": "debugging",
+          "correct_position": 4,
+          "translations": {
+            "tr": {
+              "prompt": "Bir geliştiricinin kodu adım adım çalıştırarak değişkenlerin değerlerini incelemesi hangi amaca hizmet eder?",
+              "explanation": "Adım adım çalıştırma ve değişken değerlerini inceleme, hatanın hangi noktada ortaya çıktığını belirlemeye yardımcı olan hata ayıklama teknikleridir."
+            },
+            "en": {
+              "prompt": "What is the purpose of a developer executing code step by step and inspecting variable values?",
+              "explanation": "Step-by-step execution and variable inspection are debugging techniques that help identify where an error occurs."
+            }
+          },
+          "choices": [
+            {
+              "position": 1,
+              "translations": {
+                "tr": "Uygulamanın tasarımını değiştirmek",
+                "en": "To change the application's design"
+              }
+            },
+            {
+              "position": 2,
+              "translations": {
+                "tr": "Programın internet bağlantısını hızlandırmak",
+                "en": "To speed up the program's internet connection"
+              }
+            },
+            {
+              "position": 3,
+              "translations": {
+                "tr": "Veritabanındaki tüm kayıtları silmek",
+                "en": "To delete all records in the database"
+              }
+            },
+            {
+              "position": 4,
+              "translations": {
+                "tr": "Kodun çalışma sürecini inceleyerek hataları tespit etmek",
+                "en": "To inspect code execution and identify errors"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
