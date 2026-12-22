@@ -1,6 +1,6 @@
 # Yazılım Terimleri Sözlüğü
 
-Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üyelik, kişisel favoriler, quiz çözme/sonuç geçmişi ve rol korumalı yönetim ekranlarını içeriyor. Quiz örnek içeriği 7. aşamada eklenecek.
+Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavramları sözlüğü. Mevcut uygulama sağlık kontrolü, katalog/ayrıntı, üyelik, kişisel favoriler, quiz çözme/sonuç geçmişi, yönetim ekranları ve Türkçe/İngilizce örnek MVP içeriği içeriyor.
 
 ## Teknolojiler
 
@@ -18,7 +18,15 @@ Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavraml
 - `/quizzes` aktif testleri dil ve zorlukla filtreler; giriş yapan kullanıcı test çözebilir ve `/me/quiz-attempts` üzerinden sonuçlarını izler.
 - `/admin` ve altındaki yönetim bölümleri yalnızca yöneticilere açıktır. Kavram, çeviri, dil, konu, kullanım örneği, test/soru/şık ve üye durumu yönetilir; kullanıcı e-postaları maskeli gösterilir.
 
-`/health`, katalog/kavram, üyelik, favoriler, quiz/deneme/sonuç ve `/admin`, `/admin/concepts`, `/admin/languages`, `/admin/topics`, `/admin/examples`, `/admin/quizzes`, `/admin/users` yolları mevcuttur. Yönetim yazmaları CSRF korumalıdır; quiz sorusu ve doğru şık tek transaction içinde kaydedilir. Yerel veritabanına aktif quiz örnek içeriği 7. aşamada eklenecek.
+`/health`, katalog/kavram, üyelik, favoriler, quiz/deneme/sonuç ve `/admin`, `/admin/concepts`, `/admin/languages`, `/admin/topics`, `/admin/examples`, `/admin/quizzes`, `/admin/users` yolları mevcuttur. Yönetim yazmaları CSRF korumalıdır; quiz sorusu ve doğru şık tek transaction içinde kaydedilir.
+
+## MVP örnek içeriği
+
+`src/database/seeds/mvp_content.json`, konu/çeviri/örnek ilişkilerini, 5 yeni yayımlanmış kavramı, iki taslak kavramı ve iki adet dilli örnek quizi içerir. Yerel MySQL'e tekrar çalıştırılabilir biçimde aktarmak için:
+
+```bash
+docker compose exec -T web php /var/www/project/src/bin/import_mvp_content.php
+```
 
 ## Üyelik ve ilk yönetici
 
@@ -74,6 +82,7 @@ docker compose exec -T web php /var/www/project/tests/auth_integration_test.php
 docker compose exec -T web php /var/www/project/tests/favorites_integration_test.php
 docker compose exec -T web php /var/www/project/tests/quiz_integration_test.php
 docker compose exec -T web php /var/www/project/tests/admin_integration_test.php
+docker compose exec -T web php /var/www/project/tests/mvp_seed_import_test.php
 docker compose exec -T web php /var/www/project/tests/database_integration_test.php
 docker compose exec -T web php /var/www/project/tests/catalog_integration_test.php
 docker compose exec -T db sh /var/www/project/tests/database_security_metadata_test.sh

@@ -2,7 +2,7 @@
 
 ## Sistem Mimarisi
 
-Hedef mimari yalın PHP 8.2, Apache, PDO ve MySQL 8.4 kullanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. **Mevcut uygulama** sağlık, katalog, kavram ayrıntısı, hesap, kullanıcıya özel favoriler, quiz çözme/sonuç geçmişi ve yönetim ekranlarını sunar. Oturumlar güvenli cookie ayarlarıyla tutulur, kimlik doğrulamada oturum kimliği yenilenir ve tüm POST formları CSRF token'ı kullanır. Aktif örnek quiz içeriği 7. aşamada eklenecek. Başlangıç arayüzü Türkçedir; içerik Türkçe ve İngilizce çevirilerle tutulur.
+Hedef mimari yalın PHP 8.2, Apache, PDO ve MySQL 8.4 kullanır. Arayüz HTML, CSS ve framework kullanmayan JavaScript'ten oluşur. **Mevcut uygulama** sağlık, katalog, kavram ayrıntısı, hesap, kullanıcıya özel favoriler, quiz çözme/sonuç geçmişi, yönetim ekranları ve Türkçe/İngilizce örnek MVP içeriğini sunar. Oturumlar güvenli cookie ayarlarıyla tutulur, kimlik doğrulamada oturum kimliği yenilenir ve tüm POST formları CSRF token'ı kullanır. Başlangıç arayüzü Türkçedir; içerik Türkçe ve İngilizce çevirilerle tutulur.
 
 Mevcut HTTP yüzeyi: `GET /health`, katalog/kavram, hesap/favori, quiz/deneme/sonuç yolları ve rol kontrollü `GET/POST /admin/{concepts,languages,topics,examples,quizzes,users}`. Yönetim işlemleri aynı kaynak yolunda form POST ile yürütülür.
 
@@ -156,4 +156,4 @@ Katalog, `vw_active_concept_catalog` ve `vw_concept_topics` üzerinden yayımlan
 - **Karar:** Arayüz dili Türkçe; katalog araması tüm etkin dillerde; ilk içerik dilleri Türkçe ve İngilizce.
 - **Karar:** Türkçe karşılığı bulunmayan kavram varsayılan Türkçe katalogda gösterilmez; ayrıntı sayfası tüm mevcut çevirileri gösterir.
 - **Açık konu:** Parola sıfırlama akışı.
-- **Uygulama durumu:** ERD ve SQL nesneleri tanımlıdır. Katalog, kavram ayrıntısı, hesap, kişisel favori, quiz/sonuç geçmişi ve yönetim HTTP akışları çalışır; aktif quiz örnek içeriği sonraki aşamadadır.
+- **Uygulama durumu:** ERD ve SQL nesneleri tanımlıdır. Katalog, kavram ayrıntısı, hesap, kişisel favori, quiz/sonuç geçmişi ve yönetim HTTP akışları çalışır. İki dilli MVP içerik `src/database/seeds/mvp_content.json` dosyasından CLI importer ile eklenir.
