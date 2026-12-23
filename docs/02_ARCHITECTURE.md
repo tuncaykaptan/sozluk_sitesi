@@ -22,7 +22,7 @@ Yerel geliştirme PHP 8.2/MySQL 8.4 kullanır. Paylaşımlı hosting paketi PHP 
 
 | Ölçüt | Tasarım karşılığı |
 | --- | --- |
-| RDBMS seçimi | MySQL 8.4; yerel geliştirmede resmi `mysql:8.4` imajı |
+| RDBMS seçimi | Yerelde resmi `mysql:8.4`; paylaşımlı hostingte MariaDB 10.11.20 |
 | En az 6 varlık | MySQL şemasında 19 temel tablo bulunur |
 | Normalizasyon | Çeviriler, konular, quiz seçenekleri ve kullanıcı yanıtları ayrı tablolarda; çoktan çoğa ilişkiler ara tablolarla |
 | Anahtar ve bütünlük | PK, FK, UNIQUE, CHECK, NOT NULL; InnoDB ve uygun silme kuralları |
@@ -89,7 +89,7 @@ Anahtarlar ve bütünlük kuralları:
 
 Normalizasyon yaklaşımı: dil başına kolon açılmaz; terim, açıklama, örnek, konu, soru ve şık çevirileri dil ilişkili ayrı tablolardadır. Bir kavramın birden fazla konusu ara tabloyla tutulur. Quiz soruları, şıkları, denemeler ve verilen cevaplar ayrı varlıklardır. Böylece tekrar eden gruplar ve çeviri güncellemelerindeki anomali azaltılır.
 
-## HTTP Yolları
+## API Özeti
 
 PHP giriş noktası framework kullanmaz. Aşağıdaki mevcut yollar uygulamada çalışır:
 

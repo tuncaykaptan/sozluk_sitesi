@@ -141,19 +141,20 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 ### 10. Hosting paketi hazırlığı (canlıya alma kullanıcı tarafından)
 
 - [ ] Tüm kullanıcı senaryolarını yerel Docker Compose ortamında son kez yürüt. **Kullanıcı isteğiyle atlandı; bu aşamada çalıştırılmayacak.**
-- [x] Verilen PHP 8.1 hedefine göre uygulama gereksinimlerini belirle; `PDO`, `pdo_mysql`, rewrite ve MySQL 8.0.19+ gereksinimlerini kurulum notuna yaz. Hostingin gerçek MySQL sürümü/izinleri henüz doğrulanmadı.
+- [x] Hosting PHP 8.1 ve MariaDB 10.11.20 bilgilerini kaydet; PDO MySQL ve rewrite gereksinimlerini belirle.
 - [x] Web kökü dışında kullanılacak örnek DB config dosyasını ekle; gerçek parola veya `.env` dosyasını pakete/depoya koyma.
 - [x] Yayımlanmış MVP içeriğiyle tek SQL import dosyası ve public/private uygulama dosyalarını `canliya_alma/` içine hazırla.
-- [ ] Kullanıcı paketi hostingine yükleyip SQL'i import ettikten sonra canlı URL, `/health`, kayıt/giriş, favori, quiz ve yönetici erişimini kendisi doğrulayacak.
+- [x] Kullanıcı paketi yükleyip SQL'i import etti; canlı uygulamanın çalıştığını bildirdi.
+- [ ] Ekip, notebook son doğrulamasından önce canlı health, kayıt/giriş, favori, quiz ve yönetici senaryolarını son kez manuel kontrol edecek.
 
-**Aşama 10 bu çalışma için:** Paket ve basit kurulum yönergesi hazır; sistem canlıya alınmadı ve hosting üzerinde doğrulanmadı. Kullanıcı yükleme/import işlemini yapınca `canliya_alma/` klasörünü silebilir. Yerel Docker Compose kullanıcı senaryoları bilerek yeniden yürütülmedi.
+**Aşama 10 durumu:** Kullanıcı hosting kurulumunu tamamlayıp `canliya_alma/` dosyalarını projeden çıkardı; subdomain uygulaması çalışıyor. Paket silme değişiklikleri henüz commit edilmedi. Yerel Docker Compose kullanıcı senaryoları son kabul adımı olarak bilerek yeniden yürütülmedi.
 
 ### 11. Teslim ve sunum hazırlığı
 
-- [ ] `SUBMISSION.json` içinde canlı URL, health URL, son yeşil CI URL, demo URL ve zaman damgalarını doldur.
-- [ ] Kullanıcının sağlayacağı ekip/öğrenci/GitHub/rol bilgilerini ekle; bu bilgiler tahmin edilmez.
-- [ ] Notebook gereği `repo_bundle.txt` ve `git_history.txt` üret; teslim ZIP'inde yalnızca istenen üç teslim dosyasını bulundur.
-- [ ] 3–5 dakikalık liste dışı demo kaydında canlı ürün, temel akış/hata senaryosu, yeşil CI ve YZ çalışma sürecini göster.
+- [x] `SUBMISSION.json` içine canlı URL, health URL ve yeşil CI bağlantısını ekle; demo bağlantısı ve zaman damgalarını video çekilene kadar boş bırak.
+- [x] Üç ekip üyesinin öğrenci, GitHub ve rol bilgilerini kullanıcıdan alıp ekle.
+- [x] Notebook gereği `repo_bundle.txt` ve `git_history.txt` üret; teslim ZIP'inde yalnızca istenen üç teslim dosyasını bulundur.
+- [ ] Ekip 3–5 dakikalık liste dışı demo kaydında canlı ürün, temel akış/hata senaryosu, yeşil CI ve YZ çalışma sürecini gösterecek; video URL/timestamp değerlerini sonra ekleyecek.
 - [ ] Kullanıcı için mimari, ERD, endpoint'ler, veri akışı ve DB dersinin 11 ölçütünün projede nerede karşılandığını anlatan çalışma/sunum notu hazırla.
 - [ ] Bütün proje tamamlandıktan sonra bu planı çalışma ağacından sil ve silme commit'ini push et.
 

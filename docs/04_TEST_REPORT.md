@@ -41,7 +41,7 @@ Metadata testi ayrıca 6 stored procedure, 8 view, 2 fonksiyon, maskeli kullanı
 
 `tests/unit_test.php` kayıt doğrulamasını, parola/hesap durumunu, özel DB config dosyasının doğru yüklenmesini/hatalı biçimde reddedilmesini ve loglarda istek kimliği/istisna mesajı sızmamasını kontrol eder. Uygulamanın beklenmeyen hataları sunucu `error_log` kanalına yalnız HTTP yöntemi, sabit route kategorisi ve istisna sınıfı olarak kaydedilir; mesaj, query ve form değerleri yazılmaz.
 
-**Son doğrulama:** PHP_CodeSniffer, PHP syntax kontrolü, saf-birim, health/auth/favorite/quiz/admin/database/catalog/MVP seed entegrasyonları, MySQL grant metadata kontrolü ve yerel HTTP health/katalog kontrolleri geçti. CI iş akışı bu kontrolleri temiz Compose MySQL hacminde çalıştırır.
+**Son otomatik doğrulama:** PHP_CodeSniffer, PHP syntax kontrolü, saf-birim, health/auth/favorite/quiz/admin/database/catalog/MVP seed entegrasyonları, MySQL grant metadata kontrolü ve yerel HTTP health/katalog kontrolleri önceki yeşil CI koşusunda geçti. Son hosting yüklemesinden sonra uygulama ve yönetici erişimini öğrenci ekibi canlı sunucuda doğruladı. Teslim öncesi notebook doğrulayıcısı ve son kullanıcı senaryoları bu aşamada yeniden çalıştırılmadı; ekip tarafından yapılacak.
 
 ## Bilinen Kısıtlar
 Parola sıfırlama akışı yoktur. Kod stili denetimi CI'da PHP_CodeSniffer/PSR-12 ile yapılır; yeni ölçütlü özellikler eklendikçe birim ve entegrasyon testlerinin kapsamı büyütülmelidir.
