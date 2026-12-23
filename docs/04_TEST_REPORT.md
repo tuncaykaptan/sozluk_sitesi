@@ -39,7 +39,7 @@ Auth entegrasyon testi Türkçe kayıt/giriş/çıkışı, parola hash doğrulam
 
 Metadata testi ayrıca 6 stored procedure, 8 view, 2 fonksiyon, maskeli kullanıcı view'ı ve dar rol izinlerini doğrular. Katalog entegrasyon testi FULLTEXT indeks seçimini `EXPLAIN` ile doğrular.
 
-`tests/unit_test.php` kayıt doğrulamasını, parola/hesap durumunu ve loglarda istek kimliği/istisna mesajı sızmamasını kontrol eder. Uygulamanın beklenmeyen hataları sunucu `error_log` kanalına yalnız HTTP yöntemi, sabit route kategorisi ve istisna sınıfı olarak kaydedilir; mesaj, query ve form değerleri yazılmaz.
+`tests/unit_test.php` kayıt doğrulamasını, parola/hesap durumunu, özel DB config dosyasının doğru yüklenmesini/hatalı biçimde reddedilmesini ve loglarda istek kimliği/istisna mesajı sızmamasını kontrol eder. Uygulamanın beklenmeyen hataları sunucu `error_log` kanalına yalnız HTTP yöntemi, sabit route kategorisi ve istisna sınıfı olarak kaydedilir; mesaj, query ve form değerleri yazılmaz.
 
 **Son doğrulama:** PHP_CodeSniffer, PHP syntax kontrolü, saf-birim, health/auth/favorite/quiz/admin/database/catalog/MVP seed entegrasyonları, MySQL grant metadata kontrolü ve yerel HTTP health/katalog kontrolleri geçti. CI iş akışı bu kontrolleri temiz Compose MySQL hacminde çalıştırır.
 

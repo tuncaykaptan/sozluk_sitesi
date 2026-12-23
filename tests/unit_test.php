@@ -41,6 +41,25 @@ $disabledAccount = $account;
 $disabledAccount['status'] = 'disabled';
 $assert(app_verify_auth_account($disabledAccount, 'Valid-Unit-Pass-42') === null, 'A disabled account should fail verification.');
 
+$databaseConfigPath = sys_get_temp_dir() . '/sozluk-unit-config-' . bin2hex(random_bytes(6)) . '.php';
+try {
+    file_put_contents($databaseConfigPath, "<?php return ['host' => 'localhost', 'password' => 'sample'];\n");
+    $databaseConfig = app_read_database_local_config($databaseConfigPath);
+    $assert($databaseConfig['host'] === 'localhost' && $databaseConfig['password'] === 'sample', 'A private PHP database config should be readable.');
+
+    file_put_contents($databaseConfigPath, "<?php return 'invalid';\n");
+    try {
+        app_read_database_local_config($databaseConfigPath);
+        $assert(false, 'A malformed database config should be rejected.');
+    } catch (RuntimeException) {
+        // Expected: invalid local config must fail closed.
+    }
+} finally {
+    if (is_file($databaseConfigPath)) {
+        unlink($databaseConfigPath);
+    }
+}
+
 $logPath = sys_get_temp_dir() . '/sozluk-unit-log-' . bin2hex(random_bytes(6)) . '.log';
 $previousErrorLog = ini_get('error_log');
 try {
