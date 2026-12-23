@@ -42,7 +42,7 @@ Yerel ortamda ilk yöneticiyi oluşturmak için:
 docker compose run --rm --build admin-bootstrap yonetici@example.test
 ```
 
-E-posta kısmını yeni kaydettiğin gerçek adresle değiştir. Komut yalnızca yerel Compose hizmetinde root veritabanı parolasını kullanır; parola uygulama web konteynerine verilmez. Etkin bir yönetici varsa komut başka hesabı yükseltmez. İşlemden sonra çıkış yapıp tekrar giriş yap; yönetim erişimi yenilenmiş oturumda görünür.
+E-posta kısmını yeni kaydettiğin gerçek adresle değiştir. Komut yalnızca yerel Compose hizmetinde root veritabanı parolasını kullanır; parola uygulama web konteynerine verilmez. Etkin bir yönetici varsa komut başka hesabı yükseltmez. İşlemden sonra çıkış yapıp tekrar giriş yap; yönetim erişimi yenilenmiş oturumda görünür. Hostingde ilk yöneticiyi oluşturmak için üye hesabıyla kaydolup veritabanında `roles.code='admin'` rolünü hesaba ata; sayısal role ID varsayma. Ardından çıkış yapıp tekrar giriş yap.
 
 ## Yerelde çalıştırma
 
@@ -65,7 +65,7 @@ Yeni bir veritabanı `src/database/init/` içindeki güncel şemayla kurulur; bu
 
 ## Canlı erişim
 
-Proje henüz canlıya dağıtılmadı. Hosting için gereken dosyalar ve adımlar geçici olarak `canliya_alma/` klasöründedir. Paket, hosting hesabında yükleme/import veya canlı istek doğrulaması yapmaz. Canlı URL ve `/health` adresi sonradan `SUBMISSION.json` dosyasına eklenecek.
+Uygulama kullanıcının PHP hostingindeki subdomain üzerinde çalışıyor: [yazilim-sozlugu.tuncay.dev](https://yazilim-sozlugu.tuncay.dev). Sağlık kontrolü: [/health](https://yazilim-sozlugu.tuncay.dev/health). Hosting PHP 8.1 ve MariaDB 10.11.20 kullanıyor; yerel geliştirme PHP 8.2 ve MySQL 8.4 ile yapılıyor.
 
 ## Kontroller
 

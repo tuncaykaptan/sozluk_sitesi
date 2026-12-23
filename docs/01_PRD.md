@@ -30,10 +30,10 @@ Yazılım alanında sık kullanılan kavramlar ve bunların farklı dillerdeki k
 - İlk sürümde yerel iOS veya Android uygulaması.
 - Ücretli üyelik, ödeme ve abonelik yönetimi.
 - Sosyal ağ, mesajlaşma ve kullanıcılar arası içerik paylaşımı.
-- Çeviri veya kavram içeriğinin yapay zekâ tarafından otomatik üretilmesi.
+- Uygulama çalışırken çeviri veya kavram içeriğinin yapay zekâ tarafından otomatik üretilmesi.
 
 ## Kararlar ve açık konular
 - **Karar:** Arayüz Türkçe kalır. Katalog araması etkin dillerdeki tüm karşılıkları tarar; varsayılan katalog Türkçe karşılığı olmayan kavramı göstermez. Kullanıcı içerik dilini seçebilir. Kavram ayrıntısı mevcut tüm dil karşılıklarını gösterir.
 - **Karar:** İlk içerik dilleri Türkçe ve İngilizcedir.
-- **Karar:** İlk yönetici yerel ve tek kullanımlık Compose CLI komutuyla oluşturulur; hesap önce normal üye olarak kaydolur.
+- **Karar:** İlk yönetici yerelde tek kullanımlık Compose CLI komutuyla, paylaşımlı hostingte ise normal kayıt sonrası hosting veritabanı arayüzünden `roles.code='admin'` eşlemesiyle belirlenir; kayıt formu her zaman normal üye oluşturur.
 - **Açık konu:** Parola sıfırlama akışı.

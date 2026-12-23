@@ -1,9 +1,9 @@
 {
   "project_name": "Yazılım Terimleri Sözlüğü ve Öğrenme Platformu",
-  "live_url": "",
-  "health_endpoint": "",
+  "live_url": "https://yazilim-sozlugu.tuncay.dev",
+  "health_endpoint": "https://yazilim-sozlugu.tuncay.dev/health",
   "repo_url": "https://github.com/tuncaykaptan/sozluk_sitesi",
-  "ci_run_url": "",
+  "ci_run_url": "https://github.com/tuncaykaptan/sozluk_sitesi/actions/runs/51304045418",
   "demo_video_url": "",
   "demo_timestamps": {
     "live_product_walkthrough": "",
@@ -11,8 +11,11 @@
     "ci_cd_and_ai_workflow": ""
   },
   "tech_stack": [
-    "PHP 8.2",
-    "MySQL 8.4",
+    "PHP 8.2 (local)",
+    "PHP 8.1 (hosting)",
+    "MySQL 8.4 (local)",
+    "MariaDB 10.11.20 (hosting)",
+    "PDO",
     "HTML",
     "CSS",
     "JavaScript",
@@ -20,6 +23,25 @@
     "Docker Compose",
     "GitHub Actions"
   ],
-  "ai_tools_used": ["Codex"],
-  "team_members": []
+  "ai_tools_used": ["Codex", "ChatGPT", "Gemini", "Claude"],
+  "team_members": [
+    {
+      "name": "Tuncay KAPTAN",
+      "student_id": "2628002006",
+      "github_username": "tuncaykaptan",
+      "role": "Kodlama ve tasarım"
+    },
+    {
+      "name": "Özkan Olcay",
+      "student_id": "2528002094",
+      "github_username": "ozkanolcay",
+      "role": "Test ve kullanıcı senaryoları"
+    },
+    {
+      "name": "Yusuf Surun",
+      "student_id": "242802033",
+      "github_username": "yusufsurun1",
+      "role": "Araştırma ve arayüz tasarımı"
+    }
+  ]
 }

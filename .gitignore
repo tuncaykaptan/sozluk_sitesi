@@ -1,5 +1,8 @@
 .env
 database.local.php
+.DS_Store
+repo_bundle.txt
+git_history.txt
 YZ_Destekli_Yazilim_Gelistirme_Proje_Odevi.ipynb
 __pycache__/
 node_modules/
