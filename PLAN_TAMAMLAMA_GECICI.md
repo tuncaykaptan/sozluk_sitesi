@@ -129,7 +129,7 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 **Kabul:** Test, lint ve CI komutları tekrar çalıştırılabilir; rapordaki her iddianın test veya metadata kanıtı var.
 
-### 9. İşlevler bittikten sonra arayüz cilası
+### 9. İşlevler bittikten sonra arayüz cilası (şimdilik atlandı)
 
 - [ ] Font ailesi ve tipografik hiyerarşiyi gözden geçir.
 - [ ] Katalog, ayrıntı, hesap, quiz ve yönetim ekranlarında renk, boşluk ve bileşen tutarlılığını sağla.
@@ -138,15 +138,15 @@ Bu dosya, iki dersin kalan ihtiyaçlarını sırayla kapatmak için çalışma l
 
 **Kabul:** Tamamlanmış kullanıcı senaryoları masaüstü ve mobil görünümde okunaklı ve kullanılabilir; iş mantığı değişmemiş.
 
-### 10. Son yerel kabul ve canlıya alma
+### 10. Hosting paketi hazırlığı (canlıya alma kullanıcı tarafından)
 
-- [ ] Tüm kullanıcı senaryolarını yerel Docker Compose ortamında son kez yürüt.
-- [ ] Hosting PHP sürümü, PDO MySQL, rewrite desteği ve MySQL sürüm uyumunu kontrol et.
-- [ ] Canlı ortam sırlarını hosting panelinde tanımla; `.env` veya parola depoya yükleme.
-- [ ] Şemayı ve örnek/başlangıç verisini hedef MySQL'e kontrollü import et; uygulama dosyalarını paylaşımlı PHP hosting'e yükle.
-- [ ] Canlı URL, `/health`, kayıt/giriş, favori, quiz ve yönetici erişimini dışarıdan doğrula.
+- [ ] Tüm kullanıcı senaryolarını yerel Docker Compose ortamında son kez yürüt. **Kullanıcı isteğiyle atlandı; bu aşamada çalıştırılmayacak.**
+- [x] Verilen PHP 8.1 hedefine göre uygulama gereksinimlerini belirle; `PDO`, `pdo_mysql`, rewrite ve MySQL 8.0.19+ gereksinimlerini kurulum notuna yaz. Hostingin gerçek MySQL sürümü/izinleri henüz doğrulanmadı.
+- [x] Web kökü dışında kullanılacak örnek DB config dosyasını ekle; gerçek parola veya `.env` dosyasını pakete/depoya koyma.
+- [x] Yayımlanmış MVP içeriğiyle tek SQL import dosyası ve public/private uygulama dosyalarını `canliya_alma/` içine hazırla.
+- [ ] Kullanıcı paketi hostingine yükleyip SQL'i import ettikten sonra canlı URL, `/health`, kayıt/giriş, favori, quiz ve yönetici erişimini kendisi doğrulayacak.
 
-**Kabul:** Uygulama localhost dışından çalışıyor; health endpoint cevap veriyor; canlı veri akışları doğrulanmış. Bu aşamaya kadar canlıya alınmaz.
+**Aşama 10 bu çalışma için:** Paket ve basit kurulum yönergesi hazır; sistem canlıya alınmadı ve hosting üzerinde doğrulanmadı. Kullanıcı yükleme/import işlemini yapınca `canliya_alma/` klasörünü silebilir. Yerel Docker Compose kullanıcı senaryoları bilerek yeniden yürütülmedi.
 
 ### 11. Teslim ve sunum hazırlığı
 

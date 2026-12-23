@@ -4,7 +4,7 @@ Yalın PHP, PDO ve MySQL ile geliştirilen Türkçe arayüzlü yazılım kavraml
 
 ## Teknolojiler
 
-- PHP 8.2, Apache ve PDO
+- Yerelde PHP 8.2, Apache ve PDO; paylaşımlı hosting paketi PHP 8.1 ile uyumlu olacak şekilde hazırlanmıştır
 - MySQL 8.4
 - HTML, CSS ve framework kullanmayan JavaScript
 - Yerel çalışma için Docker Compose
@@ -65,7 +65,7 @@ Yeni bir veritabanı `src/database/init/` içindeki güncel şemayla kurulur; bu
 
 ## Canlı erişim
 
-Proje henüz canlıya dağıtılmadı. Canlı URL ve `/health` adresi, yerel geliştirme tamamlanıp son dağıtım yapıldığında `SUBMISSION.json` dosyasına eklenecek.
+Proje henüz canlıya dağıtılmadı. Hosting için gereken dosyalar ve adımlar geçici olarak `canliya_alma/` klasöründedir. Paket, hosting hesabında yükleme/import veya canlı istek doğrulaması yapmaz. Canlı URL ve `/health` adresi sonradan `SUBMISSION.json` dosyasına eklenecek.
 
 ## Kontroller
 

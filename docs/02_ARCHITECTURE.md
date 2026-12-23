@@ -16,6 +16,8 @@ flowchart LR
 
 Kaynaklar `src/` altında, testler `tests/` altında tutulur. `src/public/` web giriş noktası ve statik dosyaları; `src/app/` PHP iş mantığını; `src/database/` şema, rutin, view ve örnek veri SQL'lerini içerir. Yerel Compose tanımı PHP/Apache ile resmi MySQL imajını birlikte başlatır. PHP uygulaması framework kullanmaz.
 
+Yerel geliştirme PHP 8.2/MySQL 8.4 kullanır. Paylaşımlı hosting paketi PHP 8.1+ ve MySQL 8.0.19+ hedefler. Uygulama veritabanı ayarlarını önce süreç ortam değişkenlerinden, bunlar yoksa `src/app/database.local.php` dosyasından alır; gerçek hosting dosyası web kökü dışında ve Git dışında tutulmalıdır. Hosting için ayrıntılı dosya yerleşimi ve import yönergesi `canliya_alma/KURULUM.md` içindedir.
+
 ### Veritabanı ölçütlerine karşılık
 
 | Ölçüt | Tasarım karşılığı |
